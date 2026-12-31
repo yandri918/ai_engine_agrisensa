@@ -26,6 +26,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!05_frontend_clients/agrisensa_web_app/src/lib/
 lib64/
 parts/
 sdist/

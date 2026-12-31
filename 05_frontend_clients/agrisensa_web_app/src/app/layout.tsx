@@ -46,11 +46,11 @@ export default function RootLayout({
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link
-            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
             rel="stylesheet"
           />
         </head>
-        <body className="min-h-screen bg-[#070b14] text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950 print:bg-white print:text-black overflow-x-hidden">
+        <body className="min-h-screen bg-[#0a0e0c] text-[#edf2ef] antialiased selection:bg-emerald-500 selection:text-[#052014] print:bg-white print:text-black overflow-x-hidden">
           <LanguageProvider>
             <NavigationProvider>
               <div className="flex flex-col min-h-screen print:min-h-0 print:block">
@@ -61,7 +61,7 @@ export default function RootLayout({
                 <div className="flex flex-1 overflow-hidden print:overflow-visible print:block">
                   <Sidebar />
 
-                  <main className="flex-1 overflow-y-auto p-3 sm:p-5 md:p-8 pb-24 md:pb-8 bg-gradient-to-b from-[#070b14] via-[#090e1a] to-[#070b14] print:p-0 print:bg-none print:overflow-visible print:block">
+                  <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 pb-24 md:pb-8 bg-[#0a0e0c] print:p-0 print:bg-none print:overflow-visible print:block">
                     {children}
                   </main>
                 </div>
