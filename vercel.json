@@ -1,6 +1,9 @@
 {
-  "framework": "nextjs",
-  "buildCommand": "cd agrisensa_web_app && npm run build",
-  "outputDirectory": "agrisensa_web_app/.next",
-  "installCommand": "cd agrisensa_web_app && npm install"
+  "version": 2,
+  "builds": [
+    {
+      "src": "agrisensa_web_app/package.json",
+      "use": "@vercel/next"
+    }
+  ]
 }
