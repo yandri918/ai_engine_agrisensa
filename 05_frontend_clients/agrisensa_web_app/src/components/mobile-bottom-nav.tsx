@@ -29,7 +29,7 @@ export function MobileBottomNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#dfe6e1] px-2 py-1.5 safe-area-pb">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#070b14]/95 backdrop-blur-xl border-t border-slate-800/80 px-2 py-1.5 safe-area-pb">
       <div className="flex items-center justify-around">
         {primaryNavItems.map((item) => {
           const isActive = pathname === item.href;
@@ -38,13 +38,13 @@ export function MobileBottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1 px-2 rounded-lg transition-colors ${
+              className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${
                 isActive
-                  ? "text-emerald-700 font-semibold"
-                  : "text-[#5a6d62] hover:text-[#111c16]"
+                  ? "text-emerald-400 font-bold"
+                  : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? "text-emerald-600 stroke-[2.25]" : ""}`} />
+              <Icon className={`w-5 h-5 ${isActive ? "text-emerald-400 stroke-[2.5]" : ""}`} />
               <span className="text-[10px] mt-0.5 tracking-tight">{item.name}</span>
             </Link>
           );
@@ -53,13 +53,13 @@ export function MobileBottomNav() {
         {/* Menu Drawer Toggle Button */}
         <button
           onClick={toggleMobile}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-lg transition-colors ${
-            isMobileOpen ? "text-emerald-700 font-semibold" : "text-[#5a6d62] hover:text-[#111c16]"
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${
+            isMobileOpen ? "text-emerald-400 font-bold" : "text-slate-400 hover:text-slate-200"
           }`}
           aria-label="Toggle Navigation Menu"
         >
           {isMobileOpen ? (
-            <X className="w-5 h-5 text-emerald-600" />
+            <X className="w-5 h-5 text-emerald-400" />
           ) : (
             <Menu className="w-5 h-5" />
           )}

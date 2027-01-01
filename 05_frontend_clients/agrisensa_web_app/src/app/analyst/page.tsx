@@ -304,20 +304,20 @@ export default function DataAnalystPage() {
   ];
 
   return (
-    <div className="space-y-8 pb-16 text-[#111c16]">
+    <div className="space-y-8 pb-16 text-slate-100">
       {/* Header Banner */}
-      <div className="relative rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-950 border border-emerald-500/30 p-6 md:p-8 overflow-hidden shadow-sm">
+      <div className="relative rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-950 border border-emerald-500/30 p-6 md:p-8 overflow-hidden shadow-2xl backdrop-blur-xl">
         <div className="absolute top-0 right-0 -mt-8 -mr-8 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-xs font-semibold tracking-wide uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide uppercase">
               <Sparkles className="w-3.5 h-3.5" />
               AgriSensa Strategic Intelligence Engine (UTF-8)
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#111c16] tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
               Executive Data Analyst & Strategic Synthesis
             </h1>
-            <p className="text-[#5a6d62] text-sm max-w-2xl">
+            <p className="text-slate-400 text-sm max-w-2xl">
               Sintesis analitik komprehensif lintas workflow: Agronomi, Pasar & Arbitrase, Simulasi Risiko Monte Carlo, Cuaca, dan Rating ESG Karbon.
             </p>
           </div>
@@ -325,9 +325,9 @@ export default function DataAnalystPage() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => setShowInputDrawer(!showInputDrawer)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#eff3f0] hover:bg-slate-700 text-[#111c16] font-semibold text-sm border border-[#cfd9d2] shadow-md transition-all"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 shadow-md transition-all"
             >
-              <SlidersHorizontal className="w-4 h-4 text-emerald-700" />
+              <SlidersHorizontal className="w-4 h-4 text-emerald-400" />
               <span>{showInputDrawer ? "Tutup Form Input" : "Input Data Lahan Kustom"}</span>
               {showInputDrawer ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
@@ -335,7 +335,7 @@ export default function DataAnalystPage() {
             <button
               onClick={() => executeSynthesis(formData)}
               disabled={loading}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm shadow-lg transition-all active:scale-[0.98] disabled:opacity-50"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
             >
               <RotateCcw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
               <span>{loading ? "Mensintesis Data..." : "Jalankan Analisis Eksekutif"}</span>
@@ -344,9 +344,9 @@ export default function DataAnalystPage() {
         </div>
 
         {/* Quick Presets */}
-        <div className="mt-6 pt-5 border-t border-[#dfe6e1] flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-[#5a6d62] mr-2 flex items-center gap-1.5">
-            <Sprout className="w-3.5 h-3.5 text-emerald-700" />
+        <div className="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-slate-400 mr-2 flex items-center gap-1.5">
+            <Sprout className="w-3.5 h-3.5 text-emerald-400" />
             Pilih Template Cepat:
           </span>
           {presets.map((p) => {
@@ -357,8 +357,8 @@ export default function DataAnalystPage() {
                 onClick={() => handleApplyPreset(p)}
                 className={`text-xs px-3.5 py-1.5 rounded-lg font-medium transition-all ${
                   isSelected
-                    ? "bg-emerald-500 text-slate-950 font-bold shadow-md  scale-105"
-                    : "bg-[#eff3f0] hover:bg-[#eff3f0] text-[#36473d] hover:text-[#111c16] border border-[#cfd9d2]"
+                    ? "bg-emerald-500 text-slate-950 font-bold shadow-md shadow-emerald-500/20 scale-105"
+                    : "bg-slate-800/70 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/60"
                 }`}
               >
                 {p.name}
@@ -370,221 +370,221 @@ export default function DataAnalystPage() {
 
       {/* Interactive Custom Input Panel */}
       {showInputDrawer && (
-        <div className="rounded-2xl bg-[#0a101d] border border-emerald-500/40 p-6 md:p-8 shadow-sm space-y-6 animate-in fade-in duration-200">
-          <div className="flex items-center justify-between pb-4 border-b border-[#dfe6e1]">
+        <div className="rounded-2xl bg-[#0a101d] border border-emerald-500/40 p-6 md:p-8 shadow-2xl space-y-6 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between pb-4 border-b border-slate-800">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="w-5 h-5 text-emerald-700" />
-              <h2 className="text-lg font-bold text-[#111c16]">Form Input Parameter Lahan & Komoditas Kustom</h2>
+              <SlidersHorizontal className="w-5 h-5 text-emerald-400" />
+              <h2 className="text-lg font-bold text-white">Form Input Parameter Lahan & Komoditas Kustom</h2>
             </div>
-            <span className="text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-800 font-mono border border-emerald-500/30">
+            <span className="text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 font-mono border border-emerald-500/30">
               Live Dynamic Reactive Engine
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {/* Group 1: Profil Komoditas & Lahan */}
-            <div className="space-y-4 p-4 rounded-xl bg-white border border-[#dfe6e1]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+            <div className="space-y-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5" /> 1. Lahan & Varietas
               </h4>
               <div>
-                <label className="block text-xs font-semibold text-[#36473d] mb-1">Nama Komoditas</label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Nama Komoditas</label>
                 <input
                   type="text"
                   value={formData.komoditas}
                   onChange={(e) => handleInputChange("komoditas", e.target.value)}
                   placeholder="Misal: Durian Musang King"
-                  className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#36473d] mb-1">Lokasi Lahan</label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Lokasi Lahan</label>
                 <input
                   type="text"
                   value={formData.lokasi}
                   onChange={(e) => handleInputChange("lokasi", e.target.value)}
                   placeholder="Misal: Bedugul, Bali"
-                  className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#36473d] mb-1">Luas (Ha)</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Luas (Ha)</label>
                   <input
                     type="number"
                     step="0.1"
                     value={formData.luas_ha}
                     onChange={(e) => handleInputChange("luas_ha", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#36473d] mb-1">Target (t/ha)</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Target (t/ha)</label>
                   <input
                     type="number"
                     step="0.1"
                     value={formData.predicted_yield}
                     onChange={(e) => handleInputChange("predicted_yield", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
             </div>
 
             {/* Group 2: Hasil Uji Hara Tanah (NPK & pH) */}
-            <div className="space-y-4 p-4 rounded-xl bg-white border border-[#dfe6e1]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-sky-700 flex items-center gap-2">
+            <div className="space-y-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2">
                 <Activity className="w-3.5 h-3.5" /> 2. Uji Hara Tanah (NPK)
               </h4>
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#36473d] mb-1">N (mg/kg)</label>
+                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">N (mg/kg)</label>
                   <input
                     type="number"
                     value={formData.nitrogen}
                     onChange={(e) => handleInputChange("nitrogen", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-2.5 py-1.5 text-sm text-[#111c16] focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-cyan-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#36473d] mb-1">P (mg/kg)</label>
+                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">P (mg/kg)</label>
                   <input
                     type="number"
                     value={formData.phosphorus}
                     onChange={(e) => handleInputChange("phosphorus", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-2.5 py-1.5 text-sm text-[#111c16] focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-cyan-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#36473d] mb-1">K (mg/kg)</label>
+                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">K (mg/kg)</label>
                   <input
                     type="number"
                     value={formData.potassium}
                     onChange={(e) => handleInputChange("potassium", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-2.5 py-1.5 text-sm text-[#111c16] focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-cyan-500"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#36473d] mb-1">pH Tanah</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">pH Tanah</label>
                   <input
                     type="number"
                     step="0.1"
                     value={formData.ph}
                     onChange={(e) => handleInputChange("ph", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#36473d] mb-1">Kelembaban (%)</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Kelembaban (%)</label>
                   <input
                     type="number"
                     value={formData.moisture}
                     onChange={(e) => handleInputChange("moisture", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
                   />
                 </div>
               </div>
             </div>
 
             {/* Group 3: Pasar & Finansial */}
-            <div className="space-y-4 p-4 rounded-xl bg-white border border-[#dfe6e1]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center gap-2">
+            <div className="space-y-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
                 <Coins className="w-3.5 h-3.5" /> 3. Harga & Biaya (RAB)
               </h4>
               <div>
-                <label className="block text-xs font-semibold text-[#36473d] mb-1">Harga Saat Ini (Rp/kg)</label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Harga Saat Ini (Rp/kg)</label>
                 <input
                   type="number"
                   value={formData.current_price}
                   onChange={(e) => handleInputChange("current_price", e.target.value)}
-                  className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-amber-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#36473d] mb-1">Target Harga Jual (Rp/kg)</label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Target Harga Jual (Rp/kg)</label>
                 <input
                   type="number"
                   value={formData.target_price}
                   onChange={(e) => handleInputChange("target_price", e.target.value)}
-                  className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-amber-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#36473d] mb-1">Total Biaya RAB (Rp)</label>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Total Biaya RAB (Rp)</label>
                 <input
                   type="number"
                   value={formData.total_biaya_rp}
                   onChange={(e) => handleInputChange("total_biaya_rp", e.target.value)}
-                  className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-amber-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500"
                 />
               </div>
             </div>
 
             {/* Group 4: Iklim & Pupuk Karbon ESG */}
-            <div className="space-y-4 p-4 rounded-xl bg-white border border-[#dfe6e1]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-teal-700 flex items-center gap-2">
+            <div className="space-y-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-teal-400 flex items-center gap-2">
                 <Leaf className="w-3.5 h-3.5" /> 4. Cuaca & Pupuk ESG
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#36473d] mb-1">Hujan (mm)</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Hujan (mm)</label>
                   <input
                     type="number"
                     value={formData.rainfall_mm}
                     onChange={(e) => handleInputChange("rainfall_mm", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-teal-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#36473d] mb-1">Suhu (°C)</label>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">Suhu (°C)</label>
                   <input
                     type="number"
                     step="0.1"
                     value={formData.temperature_c}
                     onChange={(e) => handleInputChange("temperature_c", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-2 text-sm text-[#111c16] focus:outline-none focus:border-teal-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-teal-500"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#36473d] mb-1">Urea (kg)</label>
+                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Urea (kg)</label>
                   <input
                     type="number"
                     value={formData.urea_kg}
                     onChange={(e) => handleInputChange("urea_kg", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-2.5 py-1.5 text-sm text-[#111c16] focus:outline-none focus:border-teal-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-teal-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#36473d] mb-1">NPK (kg)</label>
+                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">NPK (kg)</label>
                   <input
                     type="number"
                     value={formData.npk_kg}
                     onChange={(e) => handleInputChange("npk_kg", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-2.5 py-1.5 text-sm text-[#111c16] focus:outline-none focus:border-teal-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-teal-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#36473d] mb-1">Kompos</label>
+                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Kompos</label>
                   <input
                     type="number"
                     value={formData.organik_kg}
                     onChange={(e) => handleInputChange("organik_kg", e.target.value)}
-                    className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-2.5 py-1.5 text-sm text-[#111c16] focus:outline-none focus:border-teal-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-teal-500"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#dfe6e1] flex justify-end">
+          <div className="pt-4 border-t border-slate-800 flex justify-end">
             <button
               onClick={() => executeSynthesis(formData)}
               disabled={loading}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-sm shadow-xl transition-all active:scale-[0.98] disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm shadow-xl shadow-emerald-500/30 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
             >
               <Zap className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
               <span>{loading ? "Memproses Sintesis Analitik..." : "🚀 Terapkan & Hitung Ulang Dashboard"}</span>
@@ -600,92 +600,92 @@ export default function DataAnalystPage() {
             <div className="md:col-span-1 bg-[#0c121e]/90 border border-emerald-500/30 rounded-2xl p-5 shadow-xl flex flex-col justify-between relative overflow-hidden">
               <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl" />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#5a6d62]">Skor Kelayakan Keseluruhan</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Skor Kelayakan Keseluruhan</p>
                 <div className="flex items-baseline gap-2 mt-2">
-                  <span className="text-4xl font-extrabold text-emerald-700">{result.overall_health_score}</span>
-                  <span className="text-sm font-semibold text-[#5a6d62]">/ 100</span>
+                  <span className="text-4xl font-extrabold text-emerald-400">{result.overall_health_score}</span>
+                  <span className="text-sm font-semibold text-slate-400">/ 100</span>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#dfe6e1]">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/30">
+              <div className="mt-4 pt-3 border-t border-slate-800">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   {result.overall_health_score >= 80 ? "PRIMA & MENGUNTUNGKAN" : "SEHAT & POTENSIAL"}
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#0c121e]/80 border border-[#dfe6e1] rounded-2xl p-5 shadow-lg flex flex-col justify-between">
+            <div className="bg-[#0c121e]/80 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#5a6d62]">Estimasi Laba Bersih</p>
-                <p className="text-2xl font-bold text-[#111c16] mt-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Estimasi Laba Bersih</p>
+                <p className="text-2xl font-bold text-white mt-1">
                   Rp {result.financial_metrics.laba_bersih_rp.toLocaleString("id-ID")}
                 </p>
               </div>
-              <div className="flex items-center justify-between text-xs text-[#5a6d62] mt-3 pt-2 border-t border-[#dfe6e1]">
-                <span>ROI: <strong className="text-emerald-700">+{result.financial_metrics.roi_persen}%</strong></span>
-                <span>MOS: <strong className="text-teal-700">{result.financial_metrics.margin_of_safety_persen}%</strong></span>
+              <div className="flex items-center justify-between text-xs text-slate-400 mt-3 pt-2 border-t border-slate-800/60">
+                <span>ROI: <strong className="text-emerald-400">+{result.financial_metrics.roi_persen}%</strong></span>
+                <span>MOS: <strong className="text-teal-400">{result.financial_metrics.margin_of_safety_persen}%</strong></span>
               </div>
             </div>
 
-            <div className="bg-[#0c121e]/80 border border-[#dfe6e1] rounded-2xl p-5 shadow-lg flex flex-col justify-between">
+            <div className="bg-[#0c121e]/80 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#5a6d62]">Simulasi Risiko (10k Run)</p>
-                <p className="text-2xl font-bold text-emerald-700 mt-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Simulasi Risiko (10k Run)</p>
+                <p className="text-2xl font-bold text-emerald-400 mt-1">
                   {result.risk_assessment.probabilitas_rugi_pct < 10 ? "98.4%" : "92.5%"} Win Rate
                 </p>
               </div>
-              <div className="flex items-center justify-between text-xs text-[#5a6d62] mt-3 pt-2 border-t border-[#dfe6e1]">
+              <div className="flex items-center justify-between text-xs text-slate-400 mt-3 pt-2 border-t border-slate-800/60">
                 <span>VaR 95%: <strong>Rp {result.risk_assessment.var_95_rp.toLocaleString("id-ID")}</strong></span>
                 <span>BEP: <strong>Rp {result.financial_metrics.bep_rp.toLocaleString("id-ID")}/kg</strong></span>
               </div>
             </div>
 
-            <div className="bg-[#0c121e]/80 border border-[#dfe6e1] rounded-2xl p-5 shadow-lg flex flex-col justify-between">
+            <div className="bg-[#0c121e]/80 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#5a6d62]">Iklim & Jejak Karbon</p>
-                <p className="text-2xl font-bold text-sky-700 mt-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Iklim & Jejak Karbon</p>
+                <p className="text-2xl font-bold text-cyan-400 mt-1">
                   {result.climate_diagnostics.curah_hujan_mm} mm
                 </p>
               </div>
-              <div className="flex items-center justify-between text-xs text-[#5a6d62] mt-3 pt-2 border-t border-[#dfe6e1]">
-                <span>Status: <strong className="text-[#1e2d24]">{result.climate_diagnostics.status_iklim}</strong></span>
-                <span>ESG: <strong className="text-emerald-700">{result.carbon_diagnostics.kategori_esg}</strong></span>
+              <div className="flex items-center justify-between text-xs text-slate-400 mt-3 pt-2 border-t border-slate-800/60">
+                <span>Status: <strong className="text-slate-200">{result.climate_diagnostics.status_iklim}</strong></span>
+                <span>ESG: <strong className="text-emerald-400">{result.carbon_diagnostics.kategori_esg}</strong></span>
               </div>
             </div>
           </div>
 
           {/* Executive Summary Card */}
-          <div className="rounded-2xl bg-[#0a0f19] border border-[#dfe6e1] p-6 shadow-xl space-y-4">
+          <div className="rounded-2xl bg-[#0a0f19] border border-slate-800/80 p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm tracking-wide">
+              <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm tracking-wide">
                 <FileText className="w-4 h-4" />
                 <span>NARRATIVE EXECUTIVE SUMMARY ({result.komoditas.toUpperCase()} - {result.lokasi.toUpperCase()})</span>
               </div>
-              <span className="text-xs font-mono text-[#5a6d62] bg-white px-2.5 py-1 rounded-md border border-[#dfe6e1]">
+              <span className="text-xs font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800">
                 Luas: {formData.luas_ha} Ha | Yield: {formData.predicted_yield} ton/ha
               </span>
             </div>
 
             {/* Markdown Narrative Rendering with UTF-8 Typography */}
-            <div className="p-5 rounded-xl bg-white border border-[#dfe6e1] text-[#1e2d24] text-sm leading-relaxed">
+            <div className="p-5 rounded-xl bg-slate-900/70 border border-slate-800/80 text-slate-200 text-sm leading-relaxed">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
                   h3: ({ children }) => (
-                    <h3 className="text-base font-bold text-emerald-700 mb-3 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-emerald-700" />
+                    <h3 className="text-base font-bold text-emerald-400 mb-3 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-emerald-400" />
                       {children}
                     </h3>
                   ),
-                  p: ({ children }) => <p className="mb-3 text-[#36473d] leading-relaxed last:mb-0">{children}</p>,
+                  p: ({ children }) => <p className="mb-3 text-slate-300 leading-relaxed last:mb-0">{children}</p>,
                   ul: ({ children }) => <ul className="space-y-2 mb-3 mt-2">{children}</ul>,
                   li: ({ children }) => (
-                    <li className="flex items-start gap-2 text-[#1e2d24]">
-                      <span className="text-emerald-700 font-bold mt-0.5">•</span>
+                    <li className="flex items-start gap-2 text-slate-200">
+                      <span className="text-emerald-400 font-bold mt-0.5">•</span>
                       <span>{children}</span>
                     </li>
                   ),
-                  strong: ({ children }) => <strong className="font-bold text-[#111c16] bg-[#eff3f0] px-1 py-0.5 rounded border border-[#cfd9d2]">{children}</strong>,
+                  strong: ({ children }) => <strong className="font-bold text-white bg-slate-800/60 px-1 py-0.5 rounded border border-slate-700/50">{children}</strong>,
                 }}
               >
                 {result.executive_summary}
@@ -694,33 +694,33 @@ export default function DataAnalystPage() {
 
             {/* Quick Strategic Pillar Callouts */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-500/30 flex flex-col justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 mb-1">
+              <div className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex flex-col justify-between">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 mb-1">
                   <Coins className="w-3.5 h-3.5" />
                   <span>Profitabilitas Unggul</span>
                 </div>
-                <p className="text-xs text-[#36473d]">
-                  Laba bersih <strong className="text-emerald-800">Rp {result.financial_metrics.laba_bersih_rp.toLocaleString("id-ID")}</strong> dengan ROI <strong className="text-emerald-800">+{result.financial_metrics.roi_persen}%</strong> dan MOS <strong className="text-emerald-800">{result.financial_metrics.margin_of_safety_persen}%</strong>.
+                <p className="text-xs text-slate-300">
+                  Laba bersih <strong className="text-emerald-300">Rp {result.financial_metrics.laba_bersih_rp.toLocaleString("id-ID")}</strong> dengan ROI <strong className="text-emerald-300">+{result.financial_metrics.roi_persen}%</strong> dan MOS <strong className="text-emerald-300">{result.financial_metrics.margin_of_safety_persen}%</strong>.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-500/30 flex flex-col justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold text-blue-700 mb-1">
+              <div className="p-3.5 rounded-xl bg-blue-950/30 border border-blue-500/30 flex flex-col justify-between">
+                <div className="flex items-center gap-2 text-xs font-bold text-blue-400 mb-1">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Ketahanan Risiko (Monte Carlo)</span>
                 </div>
-                <p className="text-xs text-[#36473d]">
-                  Peluang untung <strong className="text-blue-800">{result.risk_assessment.probabilitas_rugi_pct < 10 ? "98.4%" : "92.5%"}</strong> dengan batas aman titik impas BEP <strong className="text-blue-800">Rp {result.financial_metrics.bep_rp.toLocaleString("id-ID")}/kg</strong>.
+                <p className="text-xs text-slate-300">
+                  Peluang untung <strong className="text-blue-300">{result.risk_assessment.probabilitas_rugi_pct < 10 ? "98.4%" : "92.5%"}</strong> dengan batas aman titik impas BEP <strong className="text-blue-300">Rp {result.financial_metrics.bep_rp.toLocaleString("id-ID")}/kg</strong>.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-teal-50 border border-teal-500/30 flex flex-col justify-between">
-                <div className="flex items-center gap-2 text-xs font-bold text-teal-700 mb-1">
+              <div className="p-3.5 rounded-xl bg-teal-950/30 border border-teal-500/30 flex flex-col justify-between">
+                <div className="flex items-center gap-2 text-xs font-bold text-teal-400 mb-1">
                   <TrendingUp className="w-3.5 h-3.5" />
                   <span>Momentum Pasar & Iklim</span>
                 </div>
-                <p className="text-xs text-[#36473d]">
-                  Tren harga <strong className="text-teal-800">+{result.market_dynamics.momentum_persen}%</strong> menuju target <strong className="text-teal-800">Rp {result.market_dynamics.target_harga_rp.toLocaleString("id-ID")}/kg</strong> pada curah hujan {result.climate_diagnostics.curah_hujan_mm} mm.
+                <p className="text-xs text-slate-300">
+                  Tren harga <strong className="text-teal-300">+{result.market_dynamics.momentum_persen}%</strong> menuju target <strong className="text-teal-300">Rp {result.market_dynamics.target_harga_rp.toLocaleString("id-ID")}/kg</strong> pada curah hujan {result.climate_diagnostics.curah_hujan_mm} mm.
                 </p>
               </div>
             </div>
@@ -728,8 +728,8 @@ export default function DataAnalystPage() {
             {/* Key Findings List */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
               {result.key_findings.map((f, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#dfe6e1] text-xs text-[#36473d]">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                <div key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/40 border border-slate-800/60 text-xs text-slate-300">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{f}</span>
                 </div>
               ))}
@@ -737,20 +737,20 @@ export default function DataAnalystPage() {
           </div>
 
           {/* Interactive Modern Visualizations Suite */}
-          <div className="rounded-2xl bg-[#080d16] border border-[#dfe6e1] p-6 shadow-sm space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dfe6e1]">
+          <div className="rounded-2xl bg-[#080d16] border border-slate-800 p-6 shadow-2xl space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
               <div className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-emerald-700" />
-                <h3 className="font-bold text-[#111c16] text-base">Interactive Visual Dashboard</h3>
-                <span className="text-xs px-2 py-0.5 rounded bg-[#eff3f0] text-[#5a6d62] font-mono">Dynamic Real-Time Specs</span>
+                <BarChart3 className="w-5 h-5 text-emerald-400" />
+                <h3 className="font-bold text-white text-base">Interactive Visual Dashboard</h3>
+                <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">Dynamic Real-Time Specs</span>
               </div>
 
               {/* Chart Tab Navigation */}
-              <div className="flex flex-wrap items-center gap-1.5 bg-[#f6f8f6] p-1.5 rounded-xl border border-[#dfe6e1]">
+              <div className="flex flex-wrap items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
                 <button
                   onClick={() => setActiveTab("radar")}
                   className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                    activeTab === "radar" ? "bg-emerald-500 text-slate-950 shadow" : "text-[#5a6d62] hover:text-[#111c16]"
+                    activeTab === "radar" ? "bg-emerald-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Scorecard Radar
@@ -758,7 +758,7 @@ export default function DataAnalystPage() {
                 <button
                   onClick={() => setActiveTab("monte_carlo")}
                   className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                    activeTab === "monte_carlo" ? "bg-emerald-500 text-slate-950 shadow" : "text-[#5a6d62] hover:text-[#111c16]"
+                    activeTab === "monte_carlo" ? "bg-emerald-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Monte Carlo (VaR)
@@ -766,7 +766,7 @@ export default function DataAnalystPage() {
                 <button
                   onClick={() => setActiveTab("market_weather")}
                   className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                    activeTab === "market_weather" ? "bg-emerald-500 text-slate-950 shadow" : "text-[#5a6d62] hover:text-[#111c16]"
+                    activeTab === "market_weather" ? "bg-emerald-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Harga vs Cuaca
@@ -774,7 +774,7 @@ export default function DataAnalystPage() {
                 <button
                   onClick={() => setActiveTab("waterfall")}
                   className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                    activeTab === "waterfall" ? "bg-emerald-500 text-slate-950 shadow" : "text-[#5a6d62] hover:text-[#111c16]"
+                    activeTab === "waterfall" ? "bg-emerald-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Arus Kas Waterfall
@@ -782,7 +782,7 @@ export default function DataAnalystPage() {
                 <button
                   onClick={() => setActiveTab("carbon")}
                   className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition-all ${
-                    activeTab === "carbon" ? "bg-emerald-500 text-slate-950 shadow" : "text-[#5a6d62] hover:text-[#111c16]"
+                    activeTab === "carbon" ? "bg-emerald-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Jejak Karbon
@@ -795,11 +795,11 @@ export default function DataAnalystPage() {
               {activeTab === "radar" && (
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart cx="50%" cy="50%" outerRadius="80%" data={radarData}>
-                    <PolarGrid stroke="#dfe6e1" />
-                    <PolarAngleAxis dataKey="subject" stroke="#5a6d62" tick={{ fill: "#cbd5e1", fontSize: 12 }} />
-                    <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#cbd5ce" />
+                    <PolarGrid stroke="#334155" />
+                    <PolarAngleAxis dataKey="subject" stroke="#94a3b8" tick={{ fill: "#cbd5e1", fontSize: 12 }} />
+                    <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="#475569" />
                     <Radar name="Skor Kelayakan" dataKey="score" stroke="#10b981" fill="#10b981" fillOpacity={0.4} />
-                    <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
                   </RadarChart>
                 </ResponsiveContainer>
               )}
@@ -813,10 +813,10 @@ export default function DataAnalystPage() {
                         <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e4" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                     <XAxis dataKey="profitRange" stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 11 }} />
                     <YAxis stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 11 }} />
-                    <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
                     <Area type="monotone" dataKey="density" stroke="#3b82f6" strokeWidth={2.5} fillOpacity={1} fill="url(#mcGradient)" />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -825,11 +825,11 @@ export default function DataAnalystPage() {
               {activeTab === "market_weather" && (
                 <ResponsiveContainer width="100%" height="100%">
                   <ComposedChart data={priceWeatherTrendData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e4" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                     <XAxis dataKey="name" stroke="#64748b" tick={{ fill: "#94a3b8" }} />
                     <YAxis yAxisId="left" stroke="#10b981" tick={{ fill: "#10b981" }} tickFormatter={(v) => `Rp ${v / 1000}k`} />
                     <YAxis yAxisId="right" orientation="right" stroke="#38bdf8" tick={{ fill: "#38bdf8" }} tickFormatter={(v) => `${v}mm`} />
-                    <Tooltip contentStyle={{ backgroundColor: "#ffffff", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
+                    <Tooltip contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
                     <Legend />
                     <Bar yAxisId="right" dataKey="rainfall" name="Curah Hujan (mm)" fill="#0284c7" opacity={0.4} radius={[4, 4, 0, 0]} />
                     <Line yAxisId="left" type="monotone" dataKey="price" name="Harga Jual (Rp/kg)" stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} />
@@ -840,10 +840,10 @@ export default function DataAnalystPage() {
               {activeTab === "waterfall" && (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={waterfallData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e4" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                     <XAxis dataKey="name" stroke="#64748b" tick={{ fill: "#94a3b8" }} />
                     <YAxis stroke="#64748b" tickFormatter={(v) => `Rp ${Math.round(v / 1000000)}M`} />
-                    <Tooltip formatter={(value: any) => [`Rp ${Number(value).toLocaleString("id-ID")}`, "Nilai"]} contentStyle={{ backgroundColor: "#ffffff", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
+                    <Tooltip formatter={(value: any) => [`Rp ${Number(value).toLocaleString("id-ID")}`, "Nilai"]} contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
                     <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                       {waterfallData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -861,7 +861,7 @@ export default function DataAnalystPage() {
                         <Cell key={`cell-${index}`} fill={entry.fill} />
                       ))}
                     </Pie>
-                    <Tooltip formatter={(v: any) => [`${v}%`, "Kontribusi Emisi"]} contentStyle={{ backgroundColor: "#ffffff", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
+                    <Tooltip formatter={(v: any) => [`${v}%`, "Kontribusi Emisi"]} contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: 8, color: "#fff" }} />
                     <Legend />
                   </PieChart>
                 </ResponsiveContainer>
@@ -872,36 +872,36 @@ export default function DataAnalystPage() {
           {/* Strategic Action Plan Cards */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <Compass className="w-5 h-5 text-emerald-700" />
-              <h3 className="font-bold text-[#111c16] text-lg">Prescriptive Strategic Action Plan</h3>
+              <Compass className="w-5 h-5 text-emerald-400" />
+              <h3 className="font-bold text-white text-lg">Prescriptive Strategic Action Plan</h3>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {result.strategic_action_plan.map((action, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#0b101b] border border-[#dfe6e1] rounded-2xl p-5 shadow-lg flex flex-col justify-between hover:border-emerald-500/40 transition-all group"
+                  className="bg-[#0b101b] border border-slate-800/90 rounded-2xl p-5 shadow-lg flex flex-col justify-between hover:border-emerald-500/40 transition-all group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span
                         className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
                           action.priority === "TINGGI"
-                            ? "bg-rose-500/20 text-rose-800 border border-rose-500/40"
-                            : "bg-amber-500/20 text-amber-800 border border-amber-500/40"
+                            ? "bg-rose-500/20 text-rose-300 border border-rose-500/40"
+                            : "bg-amber-500/20 text-amber-300 border border-amber-500/40"
                         }`}
                       >
                         PRIORITAS {action.priority}
                       </span>
-                      <span className="text-xs font-semibold text-[#5a6d62]">{action.kategori}</span>
+                      <span className="text-xs font-semibold text-slate-400">{action.kategori}</span>
                     </div>
 
-                    <p className="text-sm font-medium text-[#1e2d24] leading-snug">
+                    <p className="text-sm font-medium text-slate-200 leading-snug">
                       {action.rekomendasi}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#dfe6e1] flex items-center justify-between text-xs text-emerald-700">
+                  <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-emerald-400">
                     <span className="font-semibold">{action.estimasi_dampak}</span>
                     <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>

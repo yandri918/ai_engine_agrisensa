@@ -317,22 +317,22 @@ export default function RABPage() {
   const selectedTemplate = CROP_RAB_TEMPLATES.find((t) => t.id === selectedTemplateId);
 
   return (
-    <div className="space-y-8 pb-16 text-[#111c16] print:bg-white print:text-black print:p-0">
+    <div className="space-y-8 pb-16 text-slate-100 print:bg-white print:text-black print:p-0">
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* HEADER BANNER                                                      */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 border border-purple-500/30 shadow-sm bg-gradient-to-r from-purple-950/80 via-slate-900 to-slate-950 print:hidden">
+      <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 border border-purple-500/30 shadow-2xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-slate-950 backdrop-blur-xl print:hidden">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-700 text-xs font-semibold tracking-wide uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-semibold tracking-wide uppercase">
               <Calculator className="w-3.5 h-3.5" />
               AgriSensa Enterprise Farm Budgeting & Cost Standard Engine
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#111c16] tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
               Generator RAB Usaha Tani Otomatis
             </h1>
-            <p className="text-[#5a6d62] text-sm max-w-2xl">
+            <p className="text-slate-400 text-sm max-w-2xl">
               Penyusunan Rencana Anggaran Biaya standar baku dengan skala luas lahan dinamis, proporsi input pupuk & tenaga kerja HOK, indikator ROI/BEP, dan siap cetak PDF resmi.
             </p>
           </div>
@@ -340,7 +340,7 @@ export default function RABPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => window.print()}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500 text-slate-950 font-bold text-xs shadow-lg shadow-purple-500/20 transition-all active:scale-[0.98]"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500 text-slate-950 font-bold text-xs shadow-lg shadow-purple-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <Printer className="w-4 h-4" />
               <span>Cetak Laporan PDF Resmi</span>
@@ -489,14 +489,14 @@ export default function RABPage() {
       {/* ─────────────────────────────────────────────────────────────────── */}
       <div className="print:hidden space-y-8">
         {/* STEP 1: CROP TEMPLATE SELECTOR & PRIMARY CONTROLS */}
-        <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dfe6e1]">
+        <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Sprout className="w-4 h-4 text-purple-700" />
-                <h3 className="font-bold text-[#111c16] text-base">Pilih Standar Baku Komoditas Budidaya</h3>
+                <Sprout className="w-4 h-4 text-purple-400" />
+                <h3 className="font-bold text-white text-base">Pilih Standar Baku Komoditas Budidaya</h3>
               </div>
-              <p className="text-xs text-[#5a6d62]">Pilih template komoditas untuk memuat resep dosis pupuk, benih, dan alokasi HOK teruji.</p>
+              <p className="text-xs text-slate-400">Pilih template komoditas untuk memuat resep dosis pupuk, benih, dan alokasi HOK teruji.</p>
             </div>
 
             {/* Template Selector Dropdown */}
@@ -504,7 +504,7 @@ export default function RABPage() {
               <select
                 value={selectedTemplateId}
                 onChange={(e) => handleSelectTemplate(e.target.value)}
-                className="w-full bg-[#f6f8f6] border border-purple-500/50 rounded-xl px-3.5 py-2 text-xs text-[#111c16] focus:outline-none focus:border-purple-400 font-bold"
+                className="w-full bg-slate-950 border border-purple-500/50 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 font-bold"
               >
                 {CROP_RAB_TEMPLATES.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -517,8 +517,8 @@ export default function RABPage() {
 
           {/* Dynamic Inputs: Land Area, Selling Price, Estimated Yield */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-3.5 rounded-xl bg-white border border-[#dfe6e1] space-y-1">
-              <label className="text-[11px] font-bold text-[#5a6d62] uppercase">Luas Lahan (Hektar)</label>
+            <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <label className="text-[11px] font-bold text-slate-400 uppercase">Luas Lahan (Hektar)</label>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -526,14 +526,14 @@ export default function RABPage() {
                   step="0.1"
                   value={landArea}
                   onChange={(e) => setLandArea(Math.max(0.01, Number(e.target.value)))}
-                  className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-1.5 text-sm text-[#111c16] font-mono font-bold focus:outline-none focus:border-purple-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white font-mono font-bold focus:outline-none focus:border-purple-500"
                 />
-                <span className="text-xs text-purple-700 font-bold">Ha</span>
+                <span className="text-xs text-purple-400 font-bold">Ha</span>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-white border border-[#dfe6e1] space-y-1">
-              <label className="text-[11px] font-bold text-[#5a6d62] uppercase">Estimasi Hasil Panen</label>
+            <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <label className="text-[11px] font-bold text-slate-400 uppercase">Estimasi Hasil Panen</label>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -541,32 +541,32 @@ export default function RABPage() {
                   step="0.5"
                   value={estimatedYield}
                   onChange={(e) => setEstimatedYield(Math.max(0.1, Number(e.target.value)))}
-                  className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-1.5 text-sm text-[#111c16] font-mono font-bold focus:outline-none focus:border-purple-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white font-mono font-bold focus:outline-none focus:border-purple-500"
                 />
-                <span className="text-xs text-emerald-700 font-bold">ton/Ha</span>
+                <span className="text-xs text-emerald-400 font-bold">ton/Ha</span>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-white border border-[#dfe6e1] space-y-1">
-              <label className="text-[11px] font-bold text-[#5a6d62] uppercase">Asumsi Harga Jual (Rp/kg)</label>
+            <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <label className="text-[11px] font-bold text-slate-400 uppercase">Asumsi Harga Jual (Rp/kg)</label>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#6b7d72] font-mono">Rp</span>
+                <span className="text-xs text-slate-500 font-mono">Rp</span>
                 <input
                   type="number"
                   min="500"
                   step="500"
                   value={sellingPrice}
                   onChange={(e) => setSellingPrice(Math.max(500, Number(e.target.value)))}
-                  className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-lg px-3 py-1.5 text-sm text-[#111c16] font-mono font-bold focus:outline-none focus:border-purple-500"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white font-mono font-bold focus:outline-none focus:border-purple-500"
                 />
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-white border border-[#dfe6e1] space-y-1">
-              <label className="text-[11px] font-bold text-[#5a6d62] uppercase">Durasi Siklus Budidaya</label>
+            <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1">
+              <label className="text-[11px] font-bold text-slate-400 uppercase">Durasi Siklus Budidaya</label>
               <div className="flex items-center justify-between pt-1">
-                <span className="text-sm font-extrabold text-[#111c16] font-mono">{selectedTemplate?.durationMonths} Bulan</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-800 border border-purple-500/30 font-bold">
+                <span className="text-sm font-extrabold text-white font-mono">{selectedTemplate?.durationMonths} Bulan</span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">
                   {selectedTemplate?.category}
                 </span>
               </div>
@@ -576,62 +576,62 @@ export default function RABPage() {
 
         {/* FINANCIAL INTELLIGENCE SUMMARY KPI CARDS */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="p-5 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl">
-            <p className="text-[10px] text-[#5a6d62] uppercase font-extrabold">Total Biaya Operasional (RAB)</p>
-            <p className="text-xl md:text-2xl font-black text-[#111c16] mt-1 font-mono">
+          <div className="p-5 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl">
+            <p className="text-[10px] text-slate-400 uppercase font-extrabold">Total Biaya Operasional (RAB)</p>
+            <p className="text-xl md:text-2xl font-black text-white mt-1 font-mono">
               Rp {totalCost.toLocaleString("id-ID")}
             </p>
-            <p className="text-[11px] text-[#6b7d72] mt-0.5">
-              HPP: <strong className="text-[#36473d]">Rp {Math.round(hppPerKg).toLocaleString("id-ID")}/kg</strong>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              HPP: <strong className="text-slate-300">Rp {Math.round(hppPerKg).toLocaleString("id-ID")}/kg</strong>
             </p>
           </div>
 
           <div className="p-5 rounded-2xl bg-[#090e18] border border-blue-500/30 shadow-xl">
-            <p className="text-[10px] text-blue-700 uppercase font-extrabold">Estimasi Total Pendapatan</p>
-            <p className="text-xl md:text-2xl font-black text-blue-700 mt-1 font-mono">
+            <p className="text-[10px] text-blue-400 uppercase font-extrabold">Estimasi Total Pendapatan</p>
+            <p className="text-xl md:text-2xl font-black text-blue-400 mt-1 font-mono">
               Rp {totalRevenue.toLocaleString("id-ID")}
             </p>
-            <p className="text-[11px] text-[#6b7d72] mt-0.5">
-              Total Panen: <strong className="text-blue-800">{totalHarvestKg.toLocaleString("id-ID")} kg</strong>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              Total Panen: <strong className="text-blue-300">{totalHarvestKg.toLocaleString("id-ID")} kg</strong>
             </p>
           </div>
 
           <div className="p-5 rounded-2xl bg-[#090e18] border border-emerald-500/30 shadow-xl">
-            <p className="text-[10px] text-emerald-700 uppercase font-extrabold">Proyeksi Laba Bersih</p>
-            <p className={`text-xl md:text-2xl font-black mt-1 font-mono ${netProfit >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
+            <p className="text-[10px] text-emerald-400 uppercase font-extrabold">Proyeksi Laba Bersih</p>
+            <p className={`text-xl md:text-2xl font-black mt-1 font-mono ${netProfit >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
               Rp {netProfit.toLocaleString("id-ID")}
             </p>
-            <p className="text-[11px] text-[#6b7d72] mt-0.5">
-              ROI: <strong className="text-emerald-800">{roiPercent.toFixed(1)}%</strong>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              ROI: <strong className="text-emerald-300">{roiPercent.toFixed(1)}%</strong>
             </p>
           </div>
 
           <div className="p-5 rounded-2xl bg-[#090e18] border border-amber-500/30 shadow-xl">
-            <p className="text-[10px] text-amber-700 uppercase font-extrabold">Batas Aman BEP (Break-Even)</p>
-            <p className="text-xl md:text-2xl font-black text-amber-700 mt-1 font-mono">
+            <p className="text-[10px] text-amber-400 uppercase font-extrabold">Batas Aman BEP (Break-Even)</p>
+            <p className="text-xl md:text-2xl font-black text-amber-400 mt-1 font-mono">
               {Math.round(bepKg).toLocaleString("id-ID")} <span className="text-xs font-normal">kg</span>
             </p>
-            <p className="text-[11px] text-[#6b7d72] mt-0.5">
-              Margin of Safety: <strong className="text-amber-800">{marginOfSafety.toFixed(1)}%</strong>
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              Margin of Safety: <strong className="text-amber-300">{marginOfSafety.toFixed(1)}%</strong>
             </p>
           </div>
         </div>
 
         {/* COST PROPORTIONS CHART & 3 SCENARIOS */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-6 p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-4">
-            <h4 className="text-xs font-bold text-[#111c16] flex items-center gap-2">
-              <Layers className="w-4 h-4 text-purple-700" />
+          <div className="lg:col-span-6 p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-4">
+            <h4 className="text-xs font-bold text-white flex items-center gap-2">
+              <Layers className="w-4 h-4 text-purple-400" />
               Struktur Proporsi Biaya Usaha Tani
             </h4>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={categoryTotals} layout="vertical" margin={{ left: 15, right: 15 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e4" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                   <XAxis type="number" stroke="#64748b" tickFormatter={(v) => `Rp ${(v / 1e6).toFixed(1)}jt`} />
-                  <YAxis dataKey="category" type="category" stroke="#5a6d62" tick={{ fontSize: 11 }} width={120} />
+                  <YAxis dataKey="category" type="category" stroke="#94a3b8" tick={{ fontSize: 11 }} width={120} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#ffffff", borderColor: "#334155", borderRadius: 8, color: "#fff" }}
+                    contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: 8, color: "#fff" }}
                     formatter={(v: any) => [`Rp ${Number(v).toLocaleString("id-ID")}`, "Total Biaya"]}
                   />
                   <Bar dataKey="total" radius={[0, 4, 4, 0]}>
@@ -647,57 +647,57 @@ export default function RABPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-4">
-            <h4 className="text-xs font-bold text-[#111c16] flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-700" />
+          <div className="lg:col-span-6 p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-4">
+            <h4 className="text-xs font-bold text-white flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-400" />
               Simulasi 3 Skenario Panen & Keuntungan
             </h4>
 
             <div className="grid grid-cols-3 gap-3 pt-2">
-              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-500/40 text-center space-y-1">
-                <span className="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wider">Optimis (+20%)</span>
-                <p className="text-sm font-black text-[#111c16] font-mono mt-1">
+              <div className="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-center space-y-1">
+                <span className="text-[10px] font-extrabold text-emerald-400 uppercase tracking-wider">Optimis (+20%)</span>
+                <p className="text-sm font-black text-white font-mono mt-1">
                   Rp {Math.round(totalRevenue * 1.38 - totalCost * 0.95).toLocaleString("id-ID")}
                 </p>
-                <p className="text-[10px] text-emerald-800">Panen: {(estimatedYield * 1.2).toFixed(1)} t/Ha</p>
-                <p className="text-[10px] text-[#5a6d62]">Harga: +15%</p>
+                <p className="text-[10px] text-emerald-300">Panen: {(estimatedYield * 1.2).toFixed(1)} t/Ha</p>
+                <p className="text-[10px] text-slate-400">Harga: +15%</p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-white border border-[#cfd9d2] text-center space-y-1">
+              <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-700 text-center space-y-1">
                 <span className="text-[10px] font-extrabold text-sky-400 uppercase tracking-wider">Moderat (Sesuai)</span>
-                <p className="text-sm font-black text-[#111c16] font-mono mt-1">
+                <p className="text-sm font-black text-white font-mono mt-1">
                   Rp {Math.round(netProfit).toLocaleString("id-ID")}
                 </p>
                 <p className="text-[10px] text-sky-300">Panen: {estimatedYield.toFixed(1)} t/Ha</p>
-                <p className="text-[10px] text-[#5a6d62]">Harga: Normal</p>
+                <p className="text-[10px] text-slate-400">Harga: Normal</p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-500/40 text-center space-y-1">
-                <span className="text-[10px] font-extrabold text-rose-700 uppercase tracking-wider">Pesimis (-20%)</span>
-                <p className="text-sm font-black text-[#111c16] font-mono mt-1">
+              <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/40 text-center space-y-1">
+                <span className="text-[10px] font-extrabold text-rose-400 uppercase tracking-wider">Pesimis (-20%)</span>
+                <p className="text-sm font-black text-white font-mono mt-1">
                   Rp {Math.round(totalRevenue * 0.68 - totalCost * 1.05).toLocaleString("id-ID")}
                 </p>
-                <p className="text-[10px] text-rose-800">Panen: {(estimatedYield * 0.8).toFixed(1)} t/Ha</p>
-                <p className="text-[10px] text-[#5a6d62]">Harga: -15%</p>
+                <p className="text-[10px] text-rose-300">Panen: {(estimatedYield * 0.8).toFixed(1)} t/Ha</p>
+                <p className="text-[10px] text-slate-400">Harga: -15%</p>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-purple-50 border border-purple-500/20 text-[11px] text-[#36473d]">
+            <div className="p-3 rounded-xl bg-purple-950/20 border border-purple-500/20 text-[11px] text-slate-300">
               <strong>Catatan Analisis:</strong> Dengan BEP sebesar <strong>{Math.round(bepKg).toLocaleString("id-ID")} kg</strong>, usaha tani ini memiliki ketahanan risiko tinggi (Margin of Safety {marginOfSafety.toFixed(1)}%).
             </div>
           </div>
         </div>
 
         {/* DETAILED BUDGET ITEMS TABLE */}
-        <div className="rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl overflow-hidden">
-          <div className="p-5 border-b border-[#dfe6e1] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl overflow-hidden">
+          <div className="p-5 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-wrap gap-1.5">
               <button
                 onClick={() => setSelectedCategoryFilter("ALL")}
                 className={`text-xs px-3 py-1.5 rounded-lg font-bold transition-all ${
                   selectedCategoryFilter === "ALL"
                     ? "bg-purple-500 text-slate-950 shadow"
-                    : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
+                    : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
                 }`}
               >
                 Semua Kategori ({items.length})
@@ -709,7 +709,7 @@ export default function RABPage() {
                   className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all ${
                     selectedCategoryFilter === cat
                       ? "bg-purple-500 text-slate-950 font-bold shadow"
-                      : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
+                      : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
                   }`}
                 >
                   {cat}
@@ -719,7 +719,7 @@ export default function RABPage() {
 
             <button
               onClick={handleAddItem}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-800 border border-emerald-500/40 text-xs font-bold transition-all self-start md:self-auto"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition-all self-start md:self-auto"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Tambah Item Biaya</span>
@@ -728,7 +728,7 @@ export default function RABPage() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="text-[10px] uppercase text-[#5a6d62] bg-white border-b border-[#dfe6e1]">
+              <thead className="text-[10px] uppercase text-slate-400 bg-slate-900 border-b border-slate-800">
                 <tr>
                   <th className="px-4 py-3">No</th>
                   <th className="px-4 py-3">Kategori</th>
@@ -746,51 +746,51 @@ export default function RABPage() {
                   const subtotal = scaledVolume * item.unitPrice;
 
                   return (
-                    <tr key={item.id} className="hover:bg-white transition-colors">
-                      <td className="px-4 py-3 text-[#6b7d72] font-mono">{idx + 1}</td>
+                    <tr key={item.id} className="hover:bg-slate-900/40 transition-colors">
+                      <td className="px-4 py-3 text-slate-500 font-mono">{idx + 1}</td>
                       <td className="px-4 py-3">
-                        <span className="px-2 py-0.5 rounded-full bg-white border border-[#dfe6e1] text-[10px] text-[#36473d]">
+                        <span className="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[10px] text-slate-300">
                           {item.category}
                         </span>
                       </td>
-                      <td className="px-4 py-3 font-semibold text-[#111c16]">
+                      <td className="px-4 py-3 font-semibold text-white">
                         <input
                           type="text"
                           value={item.name}
                           onChange={(e) => handleItemChange(item.id, "name", e.target.value)}
-                          className="bg-transparent border-b border-transparent hover:border-[#cfd9d2] focus:border-purple-500 focus:outline-none w-full text-xs font-semibold"
+                          className="bg-transparent border-b border-transparent hover:border-slate-700 focus:border-purple-500 focus:outline-none w-full text-xs font-semibold"
                         />
-                        {item.notes && <p className="text-[10px] text-[#6b7d72]">{item.notes}</p>}
+                        {item.notes && <p className="text-[10px] text-slate-500">{item.notes}</p>}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono text-[#36473d]">
+                      <td className="px-4 py-3 text-right font-mono text-slate-300">
                         <input
                           type="number"
                           step="0.1"
                           value={item.qtyPerHa}
                           onChange={(e) => handleItemChange(item.id, "qtyPerHa", Number(e.target.value))}
-                          className="w-16 text-right bg-[#f6f8f6] border border-[#cfd9d2] rounded px-1.5 py-0.5 text-xs text-[#111c16] font-mono focus:outline-none focus:border-purple-500"
+                          className="w-16 text-right bg-slate-950/60 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white font-mono focus:outline-none focus:border-purple-500"
                         />{" "}
-                        <span className="text-[10px] text-[#6b7d72]">{item.unit}</span>
+                        <span className="text-[10px] text-slate-500">{item.unit}</span>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-bold text-purple-800">
+                      <td className="px-4 py-3 text-right font-mono font-bold text-purple-300">
                         {scaledVolume.toLocaleString("id-ID", { maximumFractionDigits: 1 })} {item.unit}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono text-[#36473d]">
+                      <td className="px-4 py-3 text-right font-mono text-slate-300">
                         <input
                           type="number"
                           step="100"
                           value={item.unitPrice}
                           onChange={(e) => handleItemChange(item.id, "unitPrice", Number(e.target.value))}
-                          className="w-24 text-right bg-[#f6f8f6] border border-[#cfd9d2] rounded px-1.5 py-0.5 text-xs text-[#111c16] font-mono focus:outline-none focus:border-purple-500"
+                          className="w-24 text-right bg-slate-950/60 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white font-mono focus:outline-none focus:border-purple-500"
                         />
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-emerald-700">
+                      <td className="px-4 py-3 text-right font-mono font-black text-emerald-400">
                         Rp {Math.round(subtotal).toLocaleString("id-ID")}
                       </td>
                       <td className="px-4 py-3 text-center">
                         <button
                           onClick={() => handleRemoveItem(item.id)}
-                          className="p-1 text-[#6b7d72] hover:text-rose-700 transition-colors"
+                          className="p-1 text-slate-500 hover:text-rose-400 transition-colors"
                           title="Hapus baris"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -800,12 +800,12 @@ export default function RABPage() {
                   );
                 })}
               </tbody>
-              <tfoot className="border-t-2 border-[#cfd9d2] bg-white font-extrabold">
+              <tfoot className="border-t-2 border-slate-700 bg-slate-900/90 font-extrabold">
                 <tr>
-                  <td colSpan={6} className="px-4 py-3 text-right text-xs uppercase text-[#36473d]">
+                  <td colSpan={6} className="px-4 py-3 text-right text-xs uppercase text-slate-300">
                     Total Rencana Anggaran Biaya (RAB):
                   </td>
-                  <td className="px-4 py-3 text-right text-sm text-emerald-700 font-mono font-black">
+                  <td className="px-4 py-3 text-right text-sm text-emerald-400 font-mono font-black">
                     Rp {totalCost.toLocaleString("id-ID")}
                   </td>
                   <td></td>

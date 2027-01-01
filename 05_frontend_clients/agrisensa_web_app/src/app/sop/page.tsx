@@ -185,22 +185,22 @@ export default function SOPGeneratorPage() {
   };
 
   return (
-    <div className="space-y-8 pb-16 text-[#111c16] max-w-7xl mx-auto font-sans">
+    <div className="space-y-8 pb-16 text-slate-100 max-w-7xl mx-auto font-sans">
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* HEADER BANNER                                                      */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 border border-emerald-500/30 shadow-sm bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-950">
+      <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 border border-emerald-500/30 shadow-2xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-950 backdrop-blur-xl">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-xs font-semibold tracking-wide uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide uppercase">
               <Sparkles className="w-3.5 h-3.5" />
               {t("sop_hero_badge", "AgriSensa Precision SOP Generator • AI & Scientific Citations")}
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#111c16] tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
               {t("sop_hero_title", "Generator SOP Budidaya Presisi")}
             </h1>
-            <p className="text-[#5a6d62] text-sm max-w-2xl">
+            <p className="text-slate-400 text-sm max-w-2xl">
               {t("sop_hero_desc", "Penyusunan Standard Operating Procedure (SOP) budidaya per komoditas berbasis logika agronomi baku AgriSensa, modul Pestisida Nabati M-48, sintesis AI Agent adaptif, dan rujukan sitasi jurnal ilmiah peer-reviewed (BRIN, IPB, FAO, Springer).")}
             </p>
           </div>
@@ -213,9 +213,9 @@ export default function SOPGeneratorPage() {
             <button
               onClick={() => window.print()}
               disabled={!sopResult}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#eff3f0] text-[#1e2d24] border border-[#cfd9d2] text-xs font-bold transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold transition-all shadow-md"
             >
-              <Printer className="w-4 h-4 text-emerald-700" />
+              <Printer className="w-4 h-4 text-emerald-400" />
               <span>Cetak / Ekspor PDF</span>
             </button>
           </div>
@@ -225,10 +225,10 @@ export default function SOPGeneratorPage() {
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* CONFIGURATION PANEL                                                */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-6">
-        <div className="flex items-center gap-2 text-emerald-700">
+      <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-6">
+        <div className="flex items-center gap-2 text-emerald-400">
           <Sliders className="w-4 h-4" />
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[#111c16]">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-white">
             Konfigurasi Parameter Lahan & Agroklimat
           </h2>
         </div>
@@ -236,13 +236,13 @@ export default function SOPGeneratorPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
           {/* Commodity Select */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-[#5a6d62] uppercase tracking-wide">
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wide">
               Komoditas
             </label>
             <select
               value={selectedCommodity}
               onChange={(e) => setSelectedCommodity(e.target.value)}
-              className="w-full bg-[#f6f8f6] border border-[#dfe6e1] rounded-xl px-3 py-2 text-xs text-[#111c16] font-semibold focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-semibold focus:outline-none focus:border-emerald-500"
             >
               {commodities.map((c) => (
                 <option key={c.name} value={c.name}>
@@ -254,7 +254,7 @@ export default function SOPGeneratorPage() {
 
           {/* Luas Lahan (Ha) */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-[#5a6d62] uppercase tracking-wide">
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wide">
               Luas Lahan (Ha)
             </label>
             <input
@@ -264,13 +264,13 @@ export default function SOPGeneratorPage() {
               step="0.1"
               value={luasHa}
               onChange={(e) => setLuasHa(Number(e.target.value))}
-              className="w-full bg-[#f6f8f6] border border-[#dfe6e1] rounded-xl px-3 py-2 text-xs text-[#111c16] font-semibold focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-semibold focus:outline-none focus:border-emerald-500"
             />
           </div>
 
           {/* Elevasi (mdpl) */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-[#5a6d62] uppercase tracking-wide">
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wide">
               Elevasi (mdpl)
             </label>
             <input
@@ -280,19 +280,19 @@ export default function SOPGeneratorPage() {
               step="50"
               value={elevasiMdpl}
               onChange={(e) => setElevasiMdpl(Number(e.target.value))}
-              className="w-full bg-[#f6f8f6] border border-[#dfe6e1] rounded-xl px-3 py-2 text-xs text-[#111c16] font-semibold focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-semibold focus:outline-none focus:border-emerald-500"
             />
           </div>
 
           {/* Musim */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-[#5a6d62] uppercase tracking-wide">
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wide">
               Musim Tanam
             </label>
             <select
               value={musim}
               onChange={(e) => setMusim(e.target.value)}
-              className="w-full bg-[#f6f8f6] border border-[#dfe6e1] rounded-xl px-3 py-2 text-xs text-[#111c16] font-semibold focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-semibold focus:outline-none focus:border-emerald-500"
             >
               <option value="Kemarau">Kemarau (MK)</option>
               <option value="Penghujan">Penghujan (MH)</option>
@@ -302,13 +302,13 @@ export default function SOPGeneratorPage() {
 
           {/* Sistem Budidaya */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-[#5a6d62] uppercase tracking-wide">
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wide">
               Sistem Budidaya
             </label>
             <select
               value={sistemBudidaya}
               onChange={(e) => setSistemBudidaya(e.target.value)}
-              className="w-full bg-[#f6f8f6] border border-[#dfe6e1] rounded-xl px-3 py-2 text-xs text-[#111c16] font-semibold focus:outline-none focus:border-emerald-500"
+              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-semibold focus:outline-none focus:border-emerald-500"
             >
               <option value="GAP Standar">GAP Standar Nasional</option>
               <option value="Organik Murni">Organik Murni (Non-Kimia)</option>
@@ -322,7 +322,7 @@ export default function SOPGeneratorPage() {
             <button
               onClick={handleGenerateSOP}
               disabled={loading}
-              className="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-lg hover:opacity-95 transition-all flex items-center justify-center gap-2"
+              className="w-full py-2 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/20 hover:opacity-95 transition-all flex items-center justify-center gap-2"
             >
               {loading ? (
                 <RotateCcw className="w-3.5 h-3.5 animate-spin" />
@@ -342,82 +342,82 @@ export default function SOPGeneratorPage() {
         <div className="space-y-8">
           {/* METRIC BADGES BAR */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#5a6d62] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-emerald-700" />
+            <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-1">
+              <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                <Compass className="w-3.5 h-3.5 text-emerald-400" />
                 Nomor Registrasi SOP
               </span>
-              <p className="text-xs font-mono font-bold text-[#111c16] truncate">
+              <p className="text-xs font-mono font-bold text-white truncate">
                 {sopResult.sop_code}
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#5a6d62] flex items-center gap-1.5">
-                <Sprout className="w-3.5 h-3.5 text-teal-700" />
+            <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-1">
+              <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                <Sprout className="w-3.5 h-3.5 text-teal-400" />
                 Varietas Unggulan
               </span>
-              <p className="text-xs font-bold text-[#111c16] truncate">
+              <p className="text-xs font-bold text-white truncate">
                 {sopResult.varietas_unggulan.slice(0, 2).join(", ")}
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#5a6d62] flex items-center gap-1.5">
+            <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-1">
+              <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-sky-400" />
                 Siklus Tanam
               </span>
-              <p className="text-sm font-extrabold text-[#111c16]">
-                {sopResult.total_durasi_hst} <span className="text-xs font-normal text-[#5a6d62]">HST</span>
+              <p className="text-sm font-extrabold text-white">
+                {sopResult.total_durasi_hst} <span className="text-xs font-normal text-slate-400">HST</span>
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#5a6d62] flex items-center gap-1.5">
-                <TrendingUp className="w-3.5 h-3.5 text-emerald-700" />
+            <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-1">
+              <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
                 Target Produksi
               </span>
-              <p className="text-sm font-extrabold text-emerald-700">
-                {sopResult.estimasi_yield_ton} <span className="text-xs font-normal text-[#5a6d62]">Ton</span>
+              <p className="text-sm font-extrabold text-emerald-400">
+                {sopResult.estimasi_yield_ton} <span className="text-xs font-normal text-slate-400">Ton</span>
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#5a6d62] flex items-center gap-1.5">
-                <Layers className="w-3.5 h-3.5 text-purple-700" />
+            <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-1">
+              <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-purple-400" />
                 Kebutuhan Benih
               </span>
-              <p className="text-sm font-extrabold text-[#111c16]">
-                {sopResult.total_kebutuhan_benih_kg} <span className="text-xs font-normal text-[#5a6d62]">kg</span>
+              <p className="text-sm font-extrabold text-white">
+                {sopResult.total_kebutuhan_benih_kg} <span className="text-xs font-normal text-slate-400">kg</span>
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#5a6d62] flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-rose-700" />
+            <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-1">
+              <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-rose-400" />
                 Agroklimat
               </span>
-              <p className="text-xs font-bold text-[#111c16] truncate">
+              <p className="text-xs font-bold text-white truncate">
                 {sopResult.elevasi_mdpl} mdpl • {sopResult.musim}
               </p>
             </div>
           </div>
 
           {/* AI AGENT STRATEGIC SYNTHESIS CARD */}
-          <div className="p-6 rounded-2xl bg-[#090e18] border border-emerald-500/40 shadow-sm space-y-4">
+          <div className="p-6 rounded-2xl bg-[#090e18] border border-emerald-500/40 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-emerald-700">
+              <div className="flex items-center gap-2 text-emerald-400">
                 <Sparkles className="w-5 h-5" />
-                <h3 className="font-bold text-[#111c16] text-base">
+                <h3 className="font-bold text-white text-base">
                   Wawasan & Sintesis Agronomi AI Agent
                 </h3>
               </div>
-              <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-800 border border-emerald-500/30 uppercase tracking-wide">
+              <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 uppercase tracking-wide">
                 DEEPSEEK REASONING ACTIVE
               </span>
             </div>
 
-            <div className="prose prose-slate prose-xs max-w-none text-[#36473d] leading-relaxed bg-[#f6f8f6] p-4 rounded-xl border border-[#dfe6e1]">
+            <div className="prose prose-invert prose-xs max-w-none text-slate-300 leading-relaxed bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {sopResult.ai_strategic_insights}
               </ReactMarkdown>
@@ -425,17 +425,17 @@ export default function SOPGeneratorPage() {
 
             {/* Actionable Checklist */}
             <div className="pt-2 space-y-2">
-              <h4 className="text-xs font-bold text-[#111c16] uppercase tracking-wider flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 Checklist Eksekusi Kunci Lapangan
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {sopResult.ai_actionable_checklist.map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-white border border-[#dfe6e1] text-xs text-[#36473d] flex items-start gap-2.5"
+                    className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 flex items-start gap-2.5"
                   >
-                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-[10px]">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-[10px]">
                       {idx + 1}
                     </span>
                     <span className="mt-0.5">{item}</span>
@@ -446,29 +446,29 @@ export default function SOPGeneratorPage() {
           </div>
 
           {/* STEP-BY-STEP CULTIVATION PHASES (TIMELINE / GANTT) */}
-          <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-6">
+          <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-emerald-700">
+              <div className="flex items-center gap-2 text-emerald-400">
                 <Calendar className="w-5 h-5" />
-                <h3 className="font-bold text-[#111c16] text-base">
+                <h3 className="font-bold text-white text-base">
                   Tahapan Fase Budidaya & Rencana Kerja (SOP Gantt Timeline)
                 </h3>
               </div>
-              <span className="text-xs text-[#5a6d62] font-medium">
+              <span className="text-xs text-slate-400 font-medium">
                 Pilih fase di bawah untuk meninjau instruksi kerja spesifik
               </span>
             </div>
 
             {/* Phase Selector Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#dfe6e1]">
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800/80">
               {sopResult.fase_budidaya.map((phase, idx) => (
                 <button
                   key={idx}
                   onClick={() => setActivePhaseIdx(idx)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-2 ${
                     activePhaseIdx === idx
-                      ? "bg-emerald-500 text-slate-950 shadow-md "
-                      : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
+                      ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20"
+                      : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
                   }`}
                 >
                   <span>{phase.timing}</span>
@@ -479,29 +479,29 @@ export default function SOPGeneratorPage() {
 
             {/* Active Phase Details */}
             {sopResult.fase_budidaya[activePhaseIdx] && (
-              <div className="p-5 rounded-2xl bg-[#f6f8f6] border border-[#dfe6e1] space-y-4">
+              <div className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
-                  <h4 className="text-base font-extrabold text-[#111c16]">
+                  <h4 className="text-base font-extrabold text-white">
                     {sopResult.fase_budidaya[activePhaseIdx].phase_name}
                   </h4>
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 text-xs font-bold">
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
                     Rentang Waktu: {sopResult.fase_budidaya[activePhaseIdx].timing}
                   </span>
                 </div>
 
-                <p className="text-xs text-[#36473d] leading-relaxed">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   {sopResult.fase_budidaya[activePhaseIdx].description}
                 </p>
 
                 <div className="space-y-2 pt-2">
-                  <p className="text-[11px] font-bold text-[#5a6d62] uppercase tracking-wide">
+                  <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide">
                     Instruksi Kerja & Tindakan Teknis:
                   </p>
                   <div className="space-y-2">
                     {sopResult.fase_budidaya[activePhaseIdx].tasks.map((task, tIdx) => (
                       <div
                         key={tIdx}
-                        className="p-3 rounded-xl bg-white border border-[#dfe6e1] text-xs text-[#1e2d24] flex items-start gap-3"
+                        className="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80 text-xs text-slate-200 flex items-start gap-3"
                       >
                         <span className="h-2 w-2 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
                         <span>{task}</span>
@@ -514,17 +514,17 @@ export default function SOPGeneratorPage() {
           </div>
 
           {/* PRECISION FERTILIZATION TIMETABLE */}
-          <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-4">
-            <div className="flex items-center gap-2 text-emerald-700">
+          <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-4">
+            <div className="flex items-center gap-2 text-emerald-400">
               <Droplets className="w-5 h-5" />
-              <h3 className="font-bold text-[#111c16] text-base">
+              <h3 className="font-bold text-white text-base">
                 Jadwal Pemupukan Presisi & Kebutuhan Nutrisi ({sopResult.luas_ha} Ha)
               </h3>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-white text-[#5a6d62] uppercase text-[10px] font-bold border-b border-[#dfe6e1]">
+                <thead className="bg-slate-900/90 text-slate-400 uppercase text-[10px] font-bold border-b border-slate-800">
                   <tr>
                     <th className="px-4 py-3">Waktu Aplikasi</th>
                     <th className="px-4 py-3">Formula / Jenis Pupuk</th>
@@ -534,17 +534,17 @@ export default function SOPGeneratorPage() {
                     <th className="px-4 py-3">Tujuan Fisiologis</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/80 text-[#36473d]">
+                <tbody className="divide-y divide-slate-800/80 text-slate-300">
                   {sopResult.jadwal_pemupukan_presisi.map((f, fIdx) => (
-                    <tr key={fIdx} className="hover:bg-white">
-                      <td className="px-4 py-3 font-bold text-[#111c16]">{f.timing}</td>
-                      <td className="px-4 py-3 font-semibold text-emerald-800">{f.fertilizer}</td>
+                    <tr key={fIdx} className="hover:bg-slate-900/40">
+                      <td className="px-4 py-3 font-bold text-white">{f.timing}</td>
+                      <td className="px-4 py-3 font-semibold text-emerald-300">{f.fertilizer}</td>
                       <td className="px-4 py-3 text-right font-mono">{f.dose_kg_ha} kg</td>
-                      <td className="px-4 py-3 text-right font-mono font-bold text-[#111c16] bg-white">
+                      <td className="px-4 py-3 text-right font-mono font-bold text-white bg-slate-900/30">
                         {f.total_dosis_kg} kg
                       </td>
-                      <td className="px-4 py-3 text-[#5a6d62]">{f.method}</td>
-                      <td className="px-4 py-3 text-[#36473d]">{f.focus}</td>
+                      <td className="px-4 py-3 text-slate-400">{f.method}</td>
+                      <td className="px-4 py-3 text-slate-300">{f.focus}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -553,15 +553,15 @@ export default function SOPGeneratorPage() {
           </div>
 
           {/* PHT & BOTANICAL PESTICIDES (MODUL M-48) */}
-          <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-4">
+          <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-rose-700">
+              <div className="flex items-center gap-2 text-rose-400">
                 <Bug className="w-5 h-5" />
-                <h3 className="font-bold text-[#111c16] text-base">
+                <h3 className="font-bold text-white text-base">
                   Pengendalian Hama Terpadu (PHT) & Formula Pestisida Nabati Baku (Modul M-48)
                 </h3>
               </div>
-              <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-800 border border-rose-500/30 uppercase tracking-wide">
+              <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/30 uppercase tracking-wide">
                 MODUL M-48 TERINTEGRASI
               </span>
             </div>
@@ -570,24 +570,24 @@ export default function SOPGeneratorPage() {
               {sopResult.sop_pht_pestisida_nabati.map((pht, pIdx) => (
                 <div
                   key={pIdx}
-                  className="p-5 rounded-2xl bg-[#f6f8f6] border border-rose-500/20 hover:border-rose-500/40 transition-all space-y-3 flex flex-col justify-between"
+                  className="p-5 rounded-2xl bg-slate-950/70 border border-rose-500/20 hover:border-rose-500/40 transition-all space-y-3 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-rose-700">
+                    <div className="flex items-center gap-2 text-rose-400">
                       <ShieldCheck className="w-4 h-4 shrink-0" />
-                      <h4 className="text-xs font-bold text-[#111c16]">{pht.target_pest}</h4>
+                      <h4 className="text-xs font-bold text-white">{pht.target_pest}</h4>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white border border-[#dfe6e1] text-xs space-y-1">
-                      <p className="text-[10px] font-bold text-emerald-700 uppercase">
+                    <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs space-y-1">
+                      <p className="text-[10px] font-bold text-emerald-400 uppercase">
                         Formula Bahan Nabati Baku:
                       </p>
-                      <p className="text-[#1e2d24] font-semibold">{pht.botanical_formula}</p>
+                      <p className="text-slate-200 font-semibold">{pht.botanical_formula}</p>
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-[#5a6d62] pt-2 border-t border-[#dfe6e1] leading-relaxed">
-                    <strong className="text-[#36473d]">Cara Aplikasi:</strong> {pht.application}
+                  <div className="text-[11px] text-slate-400 pt-2 border-t border-slate-800/80 leading-relaxed">
+                    <strong className="text-slate-300">Cara Aplikasi:</strong> {pht.application}
                   </div>
                 </div>
               ))}
@@ -599,7 +599,7 @@ export default function SOPGeneratorPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sky-400">
                 <BookOpen className="w-5 h-5" />
-                <h3 className="font-bold text-[#111c16] text-base">
+                <h3 className="font-bold text-white text-base">
                   Rujukan & Sitasi Jurnal Ilmiah Peer-Reviewed Terpercaya
                 </h3>
               </div>
@@ -612,7 +612,7 @@ export default function SOPGeneratorPage() {
               {sopResult.referensi_jurnal_ilmiah.map((journal, jIdx) => (
                 <div
                   key={jIdx}
-                  className="p-5 rounded-2xl bg-[#f6f8f6] border border-[#dfe6e1] hover:border-sky-500/40 transition-all space-y-3 flex flex-col justify-between group"
+                  className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 hover:border-sky-500/40 transition-all space-y-3 flex flex-col justify-between group"
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
@@ -621,15 +621,15 @@ export default function SOPGeneratorPage() {
                       </span>
                     </div>
 
-                    <h4 className="text-xs font-bold text-[#111c16] group-hover:text-sky-300 transition-colors leading-snug">
+                    <h4 className="text-xs font-bold text-white group-hover:text-sky-300 transition-colors leading-snug">
                       {journal.title}
                     </h4>
-                    <p className="text-[11px] text-[#5a6d62] italic">{journal.authors}</p>
+                    <p className="text-[11px] text-slate-400 italic">{journal.authors}</p>
                   </div>
 
-                  <div className="space-y-2 pt-2 border-t border-[#dfe6e1]">
-                    <p className="text-[11px] text-[#36473d] leading-relaxed">
-                      <strong className="text-emerald-700">Temuan Kunci:</strong> {journal.key_finding}
+                  <div className="space-y-2 pt-2 border-t border-slate-800/80">
+                    <p className="text-[11px] text-slate-300 leading-relaxed">
+                      <strong className="text-emerald-400">Temuan Kunci:</strong> {journal.key_finding}
                     </p>
 
                     <a
