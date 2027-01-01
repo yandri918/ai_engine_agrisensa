@@ -29,7 +29,7 @@ export function MobileBottomNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0c110e] border-t border-white/8 px-2 py-1.5 safe-area-pb">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#dfe6e1] px-2 py-1.5 safe-area-pb">
       <div className="flex items-center justify-around">
         {primaryNavItems.map((item) => {
           const isActive = pathname === item.href;
@@ -40,11 +40,11 @@ export function MobileBottomNav() {
               href={item.href}
               className={`flex flex-col items-center justify-center py-1 px-2 rounded-lg transition-colors ${
                 isActive
-                  ? "text-emerald-400 font-semibold"
-                  : "text-[#98a69e] hover:text-[#edf2ef]"
+                  ? "text-emerald-700 font-semibold"
+                  : "text-[#5a6d62] hover:text-[#111c16]"
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? "text-emerald-400 stroke-[2.25]" : ""}`} />
+              <Icon className={`w-5 h-5 ${isActive ? "text-emerald-600 stroke-[2.25]" : ""}`} />
               <span className="text-[10px] mt-0.5 tracking-tight">{item.name}</span>
             </Link>
           );
@@ -54,12 +54,12 @@ export function MobileBottomNav() {
         <button
           onClick={toggleMobile}
           className={`flex flex-col items-center justify-center py-1 px-2 rounded-lg transition-colors ${
-            isMobileOpen ? "text-emerald-400 font-semibold" : "text-[#98a69e] hover:text-[#edf2ef]"
+            isMobileOpen ? "text-emerald-700 font-semibold" : "text-[#5a6d62] hover:text-[#111c16]"
           }`}
           aria-label="Toggle Navigation Menu"
         >
           {isMobileOpen ? (
-            <X className="w-5 h-5 text-emerald-400" />
+            <X className="w-5 h-5 text-emerald-600" />
           ) : (
             <Menu className="w-5 h-5" />
           )}

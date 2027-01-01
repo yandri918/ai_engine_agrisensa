@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
-import { dark } from "@clerk/themes";
 import { Navbar } from "@/components/navbar";
 import { Sidebar } from "@/components/sidebar";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
@@ -23,24 +22,23 @@ export default function RootLayout({
   return (
     <ClerkProvider
       appearance={{
-        theme: dark,
         variables: {
-          colorPrimary: "#10b981",
-          colorBackground: "#090e1a",
+          colorPrimary: "#059669",
+          colorBackground: "#ffffff",
           borderRadius: "0.75rem",
         },
         elements: {
-          card: "border border-slate-800/80 shadow-2xl shadow-black/80 backdrop-blur-xl bg-[#090e1a]/95",
-          formFieldInput: "bg-[#070b14] border-slate-800 text-slate-100 focus:border-emerald-500",
+          card: "border border-[#dfe6e1] shadow-lg bg-white",
+          formFieldInput: "bg-[#f6f8f6] border-[#dfe6e1] text-[#111c16] focus:border-emerald-600",
           formButtonPrimary:
-            "bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition-all shadow-lg shadow-emerald-500/20",
-          footerActionLink: "text-emerald-400 hover:text-emerald-300 font-semibold",
-          userButtonAvatarBox: "h-9 w-9 ring-2 ring-emerald-500/50 hover:ring-emerald-400 transition-all",
-          userButtonPopoverCard: "border border-slate-800 bg-[#090e1a] shadow-2xl",
+            "bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors",
+          footerActionLink: "text-emerald-700 hover:text-emerald-800 font-semibold",
+          userButtonAvatarBox: "h-8 w-8 ring-1 ring-emerald-600/30 hover:ring-emerald-600 transition-all",
+          userButtonPopoverCard: "border border-[#dfe6e1] bg-white shadow-xl",
         },
       }}
     >
-      <html lang="id" className="dark">
+      <html lang="id" className="light-studio">
         <head>
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,7 +48,7 @@ export default function RootLayout({
             rel="stylesheet"
           />
         </head>
-        <body className="min-h-screen bg-[#0a0e0c] text-[#edf2ef] antialiased selection:bg-emerald-500 selection:text-[#052014] print:bg-white print:text-black overflow-x-hidden">
+        <body className="min-h-screen bg-[#f6f8f6] text-[#111c16] antialiased selection:bg-emerald-500 selection:text-white print:bg-white print:text-black overflow-x-hidden">
           <LanguageProvider>
             <NavigationProvider>
               <div className="flex flex-col min-h-screen print:min-h-0 print:block">
@@ -61,7 +59,7 @@ export default function RootLayout({
                 <div className="flex flex-1 overflow-hidden print:overflow-visible print:block">
                   <Sidebar />
 
-                  <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 pb-24 md:pb-8 bg-[#0a0e0c] print:p-0 print:bg-none print:overflow-visible print:block">
+                  <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 pb-24 md:pb-8 bg-[#f6f8f6] print:p-0 print:bg-none print:overflow-visible print:block">
                     {children}
                   </main>
                 </div>

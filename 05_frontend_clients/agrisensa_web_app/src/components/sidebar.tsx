@@ -59,7 +59,7 @@ export function Sidebar() {
       <div className="p-3.5 space-y-5 overflow-y-auto">
         {navigationSections.map((section, sIdx) => (
           <div key={sIdx} className="space-y-1">
-            <p className="px-2.5 text-[10px] font-mono font-semibold uppercase tracking-widest text-[#68766e]">
+            <p className="px-2.5 text-[10px] font-mono font-semibold uppercase tracking-widest text-[#6b7d72]">
               {section.title}
             </p>
             <nav className="space-y-0.5">
@@ -73,20 +73,20 @@ export function Sidebar() {
                     onClick={closeMobile}
                     className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-colors ${
                       isActive
-                        ? "bg-emerald-500/12 text-emerald-300 border border-emerald-500/25 font-semibold"
-                        : "text-[#98a69e] hover:text-[#edf2ef] hover:bg-white/5 border border-transparent"
+                        ? "bg-emerald-50 text-emerald-800 border border-emerald-600/25 font-semibold"
+                        : "text-[#36473d] hover:text-[#111c16] hover:bg-[#eff3f0] border border-transparent"
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-emerald-400" : "text-[#68766e]"}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-emerald-600" : "text-[#6b7d72]"}`} />
                       <span className="truncate">{item.name}</span>
                     </span>
                     {item.tag && (
                       <span
                         className={`text-[10px] font-mono px-1.5 py-0.5 rounded shrink-0 ${
                           isActive
-                            ? "bg-emerald-500/20 text-emerald-300"
-                            : "bg-white/5 text-[#68766e]"
+                            ? "bg-emerald-600/15 text-emerald-800"
+                            : "bg-[#eff3f0] text-[#5a6d62]"
                         }`}
                       >
                         {item.tag}
@@ -100,28 +100,28 @@ export function Sidebar() {
         ))}
       </div>
 
-      <div className="p-3 border-t border-white/8 mx-3 mb-3 rounded-lg bg-[#101613] space-y-2">
+      <div className="p-3 border border-[#dfe6e1] mx-3 mb-3 rounded-lg bg-[#f6f8f6] space-y-2">
         <Show when="signed-out">
           <Link
             href="/sign-in"
             onClick={closeMobile}
-            className="flex items-center justify-between px-2.5 py-1.5 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-xs font-semibold border border-emerald-500/20 transition-colors"
+            className="flex items-center justify-between px-2.5 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
           >
             <span>{t("auth_sign_in", "Masuk ke Akun")}</span>
-            <span className="text-[10px] font-mono text-emerald-300">Auth</span>
+            <span className="text-[10px] font-mono opacity-85">Auth</span>
           </Link>
         </Show>
 
         <div className="flex items-center justify-between px-1">
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#98a69e]">
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#5a6d62]">
               AgriSensa Engine
             </p>
-            <p className="text-[10px] font-medium text-emerald-400">
+            <p className="text-[10px] font-semibold text-emerald-700">
               {t("status_online", "Sistem Aktif & Terhubung")}
             </p>
           </div>
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
         </div>
       </div>
     </div>
@@ -130,7 +130,7 @@ export function Sidebar() {
   return (
     <>
       {/* DESKTOP SIDEBAR */}
-      <aside className="hidden md:flex flex-col w-64 border-r border-white/8 bg-[#0c110e] shrink-0 min-h-[calc(100vh-3.5rem)] font-sans select-none">
+      <aside className="hidden md:flex flex-col w-64 border-r border-[#dfe6e1] bg-white shrink-0 min-h-[calc(100vh-3.5rem)] font-sans select-none">
         {renderNavContent()}
       </aside>
 
@@ -138,25 +138,25 @@ export function Sidebar() {
       {isMobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex">
           <div
-            className="fixed inset-0 bg-[#060908]/80 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#111c16]/40 backdrop-blur-sm transition-opacity"
             onClick={closeMobile}
           />
 
-          <div className="relative w-4/5 max-w-xs bg-[#0c110e] border-r border-white/10 h-full flex flex-col z-10 shadow-2xl">
-            <div className="flex items-center justify-between p-4 border-b border-white/8">
+          <div className="relative w-4/5 max-w-xs bg-white border-r border-[#dfe6e1] h-full flex flex-col z-10 shadow-2xl">
+            <div className="flex items-center justify-between p-4 border-b border-[#dfe6e1]">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                  <Sprout className="h-4 w-4 text-emerald-400" />
+                <div className="h-8 w-8 rounded-lg bg-emerald-50 border border-emerald-600/25 flex items-center justify-center">
+                  <Sprout className="h-4 w-4 text-emerald-600" />
                 </div>
                 <div>
-                  <span className="font-bold text-sm text-[#edf2ef]">AgriSensa Menu</span>
-                  <p className="text-[10px] text-[#98a69e]">Navigasi Terpadu</p>
+                  <span className="font-bold text-sm text-[#111c16]">AgriSensa Menu</span>
+                  <p className="text-[10px] text-[#5a6d62]">Navigasi Terpadu</p>
                 </div>
               </div>
 
               <button
                 onClick={closeMobile}
-                className="p-1.5 rounded-lg text-[#98a69e] hover:text-[#edf2ef] hover:bg-white/5 border border-white/10"
+                className="p-1.5 rounded-lg text-[#4b5d52] hover:text-[#111c16] hover:bg-[#eff3f0] border border-[#dfe6e1]"
                 aria-label="Tutup Menu"
               >
                 <X className="w-4 h-4" />
