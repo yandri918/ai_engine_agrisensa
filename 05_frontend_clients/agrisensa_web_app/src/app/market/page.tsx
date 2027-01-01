@@ -919,11 +919,11 @@ export default function MarketPage() {
   );
 
   return (
-    <div className="space-y-8 pb-16 text-slate-100">
+    <div className="space-y-8 pb-16 text-[#111c16]">
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* HEADER BANNER & MASTER COUNTRY TABS                                */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 border border-sky-500/30 shadow-2xl bg-gradient-to-r from-sky-950/80 via-slate-900 to-slate-950 backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 border border-sky-500/30 shadow-sm bg-gradient-to-r from-sky-950/80 via-slate-900 to-slate-950">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -931,21 +931,21 @@ export default function MarketPage() {
               <Globe className="w-3.5 h-3.5" />
               Bilateral Agri-Intelligence Portal (Indonesia 🇮🇩 × Jepang 🇯🇵)
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-[#111c16] tracking-tight">
               Intelijen Pasar Komoditas Terintegrasi
             </h1>
-            <p className="text-slate-400 text-sm max-w-2xl">
+            <p className="text-[#5a6d62] text-sm max-w-2xl">
               Pemisahan terstruktur pasar pangan & komoditas Indonesia (BAPANAS) dan pasar lelang Jepang (JA Group / 日本農協), dilengkapi pemindai selisih harga arbitrase ekspor.
             </p>
           </div>
 
           {/* Currency Toggle */}
-          <div className="flex items-center gap-1 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs self-start md:self-auto">
-            <span className="text-[10px] text-slate-400 uppercase font-bold px-2">Mata Uang:</span>
+          <div className="flex items-center gap-1 bg-[#f6f8f6] p-1.5 rounded-xl border border-[#dfe6e1] text-xs self-start md:self-auto">
+            <span className="text-[10px] text-[#5a6d62] uppercase font-bold px-2">Mata Uang:</span>
             <button
               onClick={() => setCurrencyMode("IDR")}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-                currencyMode === "IDR" ? "bg-sky-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+                currencyMode === "IDR" ? "bg-sky-500 text-slate-950 shadow" : "text-[#5a6d62] hover:text-[#111c16]"
               }`}
             >
               IDR (Rp)
@@ -953,7 +953,7 @@ export default function MarketPage() {
             <button
               onClick={() => setCurrencyMode("JPY")}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-                currencyMode === "JPY" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+                currencyMode === "JPY" ? "bg-amber-500 text-slate-950 shadow" : "text-[#5a6d62] hover:text-[#111c16]"
               }`}
             >
               JPY (¥)
@@ -962,13 +962,13 @@ export default function MarketPage() {
         </div>
 
         {/* Master Section Tabs */}
-        <div className="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap gap-2">
+        <div className="mt-6 pt-5 border-t border-[#dfe6e1] flex flex-wrap gap-2">
           <button
             onClick={() => handleCountrySwitch("ID")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
               selectedCountryTab === "ID"
                 ? "bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-lg shadow-red-500/20"
-                : "bg-slate-950 hover:bg-slate-900 text-slate-300 border border-slate-800"
+                : "bg-[#f6f8f6] hover:bg-white text-[#36473d] border border-[#dfe6e1]"
             }`}
           >
             <span className="text-base">🇮🇩</span>
@@ -981,7 +981,7 @@ export default function MarketPage() {
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
               selectedCountryTab === "JP"
                 ? "bg-gradient-to-r from-indigo-600 to-blue-700 text-white shadow-lg shadow-indigo-500/20"
-                : "bg-slate-950 hover:bg-slate-900 text-slate-300 border border-slate-800"
+                : "bg-[#f6f8f6] hover:bg-white text-[#36473d] border border-[#dfe6e1]"
             }`}
           >
             <span className="text-base">🇯🇵</span>
@@ -993,11 +993,11 @@ export default function MarketPage() {
             onClick={() => handleCountrySwitch("ARBITRAGE")}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
               selectedCountryTab === "ARBITRAGE"
-                ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 shadow-lg shadow-emerald-500/20"
-                : "bg-slate-950 hover:bg-slate-900 text-slate-300 border border-slate-800"
+                ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 shadow-lg "
+                : "bg-[#f6f8f6] hover:bg-white text-[#36473d] border border-[#dfe6e1]"
             }`}
           >
-            <Scale className="w-4 h-4 text-emerald-400" />
+            <Scale className="w-4 h-4 text-emerald-700" />
             <span>Matriks Arbitrase Ekspor (ID ➔ JP)</span>
           </button>
         </div>
@@ -1009,7 +1009,7 @@ export default function MarketPage() {
       {selectedCountryTab !== "ARBITRAGE" && (
         <div className="space-y-6">
           {/* Subcategory Filter & Search Bar */}
-          <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* Category Filter Chips */}
             <div className="flex flex-wrap gap-1.5">
               <button
@@ -1017,7 +1017,7 @@ export default function MarketPage() {
                 className={`text-xs px-3.5 py-1.5 rounded-lg font-bold transition-all ${
                   activeCategory === "all"
                     ? "bg-sky-500 text-slate-950 shadow"
-                    : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                    : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
                 }`}
               >
                 {selectedCountryTab === "ID" ? "Semua Komoditas ID" : "全品目 (Semua JP)"}
@@ -1027,7 +1027,7 @@ export default function MarketPage() {
                 className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all ${
                   activeCategory === "pangan"
                     ? "bg-sky-500 text-slate-950 font-bold shadow"
-                    : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                    : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
                 }`}
               >
                 {selectedCountryTab === "ID" ? "🌾 Pangan Pokok" : "🌾 米・穀物・芋 (Pangan)"}
@@ -1037,7 +1037,7 @@ export default function MarketPage() {
                 className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all ${
                   activeCategory === "hortikultura"
                     ? "bg-sky-500 text-slate-950 font-bold shadow"
-                    : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                    : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
                 }`}
               >
                 {selectedCountryTab === "ID" ? "🌶️ Hortikultura Sayur" : "🥬 青果・伝統野菜 (Sayuran)"}
@@ -1047,7 +1047,7 @@ export default function MarketPage() {
                 className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all ${
                   activeCategory === "buah"
                     ? "bg-sky-500 text-slate-950 font-bold shadow"
-                    : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                    : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
                 }`}
               >
                 {selectedCountryTab === "ID" ? "🍈 Buah-buahan" : "🍓 高級果物 (Buah Sultan)"}
@@ -1057,7 +1057,7 @@ export default function MarketPage() {
                 className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all ${
                   activeCategory === "perkebunan"
                     ? "bg-sky-500 text-slate-950 font-bold shadow"
-                    : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                    : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
                 }`}
               >
                 {selectedCountryTab === "ID" ? "☕ Perkebunan & Rempah" : "🍵 抹茶・特産品 (Teh & Spesial)"}
@@ -1066,13 +1066,13 @@ export default function MarketPage() {
 
             {/* Search Box */}
             <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#5a6d62] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder={selectedCountryTab === "ID" ? "Cari komoditas Indonesia..." : "Cari komoditas Jepang..."}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+                className="w-full bg-[#f6f8f6] border border-[#cfd9d2] rounded-xl pl-9 pr-3 py-1.5 text-xs text-[#111c16] placeholder-[#7c8e83] focus:outline-none focus:border-sky-500"
               />
             </div>
           </div>
@@ -1095,20 +1095,20 @@ export default function MarketPage() {
                     className={`p-4 rounded-2xl border cursor-pointer transition-all flex items-center justify-between gap-4 ${
                       isSelected
                         ? "bg-sky-950/40 border-sky-500 shadow-lg shadow-sky-500/10 scale-[1.01]"
-                        : "bg-[#090e18] border-slate-800 hover:bg-slate-900/80 hover:border-slate-700"
+                        : "bg-[#090e18] border-[#dfe6e1] hover:bg-white hover:border-[#cfd9d2]"
                     }`}
                   >
                     <div className="space-y-1 flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-white truncate">{item.name}</span>
+                        <span className="text-xs font-bold text-[#111c16] truncate">{item.name}</span>
                         {item.kanjiName && (
-                          <span className="text-[10px] text-amber-400 font-mono hidden sm:inline truncate">
+                          <span className="text-[10px] text-amber-700 font-mono hidden sm:inline truncate">
                             {item.kanjiName}
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                        <span className="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[10px]">
+                      <div className="flex items-center gap-2 text-[11px] text-[#5a6d62]">
+                        <span className="px-2 py-0.5 rounded-full bg-white border border-[#dfe6e1] text-[10px]">
                           {item.category.toUpperCase()}
                         </span>
                         <span className="truncate max-w-[150px]">{item.marketLocation.split(",")[0]}</span>
@@ -1116,16 +1116,16 @@ export default function MarketPage() {
                     </div>
 
                     <div className="text-right shrink-0">
-                      <p className="text-sm font-extrabold text-white">
-                        {displayPrice} <span className="text-xs font-normal text-slate-400">/{item.unit}</span>
+                      <p className="text-sm font-extrabold text-[#111c16]">
+                        {displayPrice} <span className="text-xs font-normal text-[#5a6d62]">/{item.unit}</span>
                       </p>
                       <div className="flex items-center justify-end gap-1 text-xs mt-0.5">
                         {item.change7d >= 0 ? (
-                          <span className="text-emerald-400 flex items-center font-bold">
+                          <span className="text-emerald-700 flex items-center font-bold">
                             <TrendingUp className="w-3 h-3 mr-0.5" /> +{item.change7d}%
                           </span>
                         ) : (
-                          <span className="text-rose-400 flex items-center font-bold">
+                          <span className="text-rose-700 flex items-center font-bold">
                             <TrendingDown className="w-3 h-3 mr-0.5" /> {item.change7d}%
                           </span>
                         )}
@@ -1138,23 +1138,23 @@ export default function MarketPage() {
 
             {/* Selected Commodity Deep Dive Chart */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="rounded-2xl bg-[#090e18] border border-slate-800 p-6 shadow-xl space-y-6">
+              <div className="rounded-2xl bg-[#090e18] border border-[#dfe6e1] p-6 shadow-xl space-y-6">
                 {/* Header Info */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#dfe6e1]">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 uppercase">
                         {selectedCommodity.category}
                       </span>
                       {selectedCommodity.kanjiName && (
-                        <span className="text-xs text-amber-400 font-mono font-semibold">
+                        <span className="text-xs text-amber-700 font-mono font-semibold">
                           {selectedCommodity.kanjiName}
                         </span>
                       )}
                     </div>
-                    <h2 className="text-xl font-extrabold text-white">{selectedCommodity.name}</h2>
-                    <p className="text-xs text-slate-400 flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                    <h2 className="text-xl font-extrabold text-[#111c16]">{selectedCommodity.name}</h2>
+                    <p className="text-xs text-[#5a6d62] flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-rose-700 shrink-0" />
                       <span>{selectedCommodity.marketLocation}</span>
                     </p>
                   </div>
@@ -1164,9 +1164,9 @@ export default function MarketPage() {
                       {currencyMode === "IDR"
                         ? `Rp ${selectedCommodity.priceIDR.toLocaleString("id-ID")}`
                         : `¥ ${selectedCommodity.priceJPY.toLocaleString("ja-JP")}`}
-                      <span className="text-xs font-normal text-slate-400"> /{selectedCommodity.unit}</span>
+                      <span className="text-xs font-normal text-[#5a6d62]"> /{selectedCommodity.unit}</span>
                     </p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-[#5a6d62]">
                       Ekuivalen:{" "}
                       {currencyMode === "IDR"
                         ? `≈ ¥${selectedCommodity.priceJPY} (Rate 105)`
@@ -1177,32 +1177,32 @@ export default function MarketPage() {
 
                 {/* Key Metrics */}
                 <div className="grid grid-cols-3 gap-3">
-                  <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
-                    <p className="text-[10px] text-slate-400 uppercase font-bold">Tren 7 Hari</p>
+                  <div className="p-3.5 rounded-xl bg-white border border-[#dfe6e1] text-center">
+                    <p className="text-[10px] text-[#5a6d62] uppercase font-bold">Tren 7 Hari</p>
                     <p
                       className={`text-base font-extrabold mt-0.5 ${
-                        selectedCommodity.change7d >= 0 ? "text-emerald-400" : "text-rose-400"
+                        selectedCommodity.change7d >= 0 ? "text-emerald-700" : "text-rose-700"
                       }`}
                     >
                       {selectedCommodity.change7d >= 0 ? "+" : ""}
                       {selectedCommodity.change7d}%
                     </p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
-                    <p className="text-[10px] text-slate-400 uppercase font-bold">Volatilitas 30D</p>
-                    <p className="text-base font-extrabold text-amber-400 mt-0.5">{selectedCommodity.volatility}%</p>
+                  <div className="p-3.5 rounded-xl bg-white border border-[#dfe6e1] text-center">
+                    <p className="text-[10px] text-[#5a6d62] uppercase font-bold">Volatilitas 30D</p>
+                    <p className="text-base font-extrabold text-amber-700 mt-0.5">{selectedCommodity.volatility}%</p>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-center">
-                    <p className="text-[10px] text-slate-400 uppercase font-bold">
+                  <div className="p-3.5 rounded-xl bg-white border border-[#dfe6e1] text-center">
+                    <p className="text-[10px] text-[#5a6d62] uppercase font-bold">
                       {selectedCommodity.country === "JP" ? "入荷量 (Volume Lelang)" : "Volume Pasar"}
                     </p>
-                    <p className="text-base font-extrabold text-teal-400 mt-0.5">{selectedCommodity.volumeTon} ton</p>
+                    <p className="text-base font-extrabold text-teal-700 mt-0.5">{selectedCommodity.volumeTon} ton</p>
                   </div>
                 </div>
 
                 {/* Historical Chart */}
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-[#111c16] flex items-center gap-1.5">
                     <BarChart2 className="w-3.5 h-3.5 text-sky-400" /> Tren Pergerakan Harga 7 Hari Terakhir
                   </h4>
                   <div className="h-60 w-full">
@@ -1214,11 +1214,11 @@ export default function MarketPage() {
                             <stop offset="95%" stopColor="#0284c7" stopOpacity={0.0} />
                           </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e4" />
                         <XAxis dataKey="day" stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 11 }} />
                         <YAxis stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 11 }} domain={["auto", "auto"]} />
                         <Tooltip
-                          contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: 8, color: "#fff" }}
+                          contentStyle={{ backgroundColor: "#ffffff", borderColor: "#334155", borderRadius: 8, color: "#fff" }}
                           formatter={(v: any) => [
                             currencyMode === "IDR"
                               ? `Rp ${Number(v).toLocaleString("id-ID")}`
@@ -1238,7 +1238,7 @@ export default function MarketPage() {
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Analisis Dinamika & Prospek Pasar</span>
                   </div>
-                  <p className="text-slate-300 leading-relaxed">{selectedCommodity.analysis}</p>
+                  <p className="text-[#36473d] leading-relaxed">{selectedCommodity.analysis}</p>
                 </div>
               </div>
             </div>
@@ -1251,25 +1251,25 @@ export default function MarketPage() {
       {/* ─────────────────────────────────────────────────────────────────── */}
       {selectedCountryTab === "ARBITRAGE" && (
         <div className="space-y-6">
-          <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+          <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#dfe6e1]">
               <div className="space-y-1">
-                <h3 className="font-bold text-white text-base flex items-center gap-2">
-                  <Scale className="w-4 h-4 text-emerald-400" />
+                <h3 className="font-bold text-[#111c16] text-base flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-emerald-700" />
                   Peluang Arbitrase Komparasi Harga (Indonesia ➔ Jepang)
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#5a6d62]">
                   Perhitungan selisih harga domestik (BAPANAS) vs harga jual lelang Jepang (JA Tokyo Wholesale) setelah estimasi biaya freight & perizinan ekspor.
                 </p>
               </div>
-              <div className="text-xs text-emerald-400 font-mono bg-emerald-950/40 px-3 py-1.5 rounded-lg border border-emerald-500/30">
+              <div className="text-xs text-emerald-700 font-mono bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-500/30">
                 Kurs Acuan: 1 JPY = Rp 105.0
               </div>
             </div>
 
             {/* Arbitrage Bar Chart */}
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-slate-300">Top Komoditas Potensi Net Margin Ekspor (%)</h4>
+              <h4 className="text-xs font-bold text-[#36473d]">Top Komoditas Potensi Net Margin Ekspor (%)</h4>
               <div className="h-60 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
@@ -1278,11 +1278,11 @@ export default function MarketPage() {
                       margin: c.exportArbitrageMargin || 0,
                     }))}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8e4" />
                     <XAxis dataKey="name" stroke="#64748b" tick={{ fill: "#94a3b8", fontSize: 10 }} />
                     <YAxis stroke="#64748b" tickFormatter={(v) => `+${v}%`} />
                     <Tooltip
-                      contentStyle={{ backgroundColor: "#0f172a", borderColor: "#334155", borderRadius: 8, color: "#fff" }}
+                      contentStyle={{ backgroundColor: "#ffffff", borderColor: "#334155", borderRadius: 8, color: "#fff" }}
                       formatter={(v: any) => [`+${v}%`, "Net Export Margin"]}
                     />
                     <Bar dataKey="margin" radius={[4, 4, 0, 0]}>
@@ -1301,7 +1301,7 @@ export default function MarketPage() {
             {/* Arbitrage Comparison Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="text-[10px] uppercase text-slate-400 bg-slate-900 border-y border-slate-800">
+                <thead className="text-[10px] uppercase text-[#5a6d62] bg-white border-y border-[#dfe6e1]">
                   <tr>
                     <th className="px-4 py-3">Komoditas Indonesia</th>
                     <th className="px-4 py-3">Harga Domestik (IDR)</th>
@@ -1319,22 +1319,22 @@ export default function MarketPage() {
                     const jpyInIdr = Math.round(jpyPrice * JPY_IDR_RATE);
 
                     return (
-                      <tr key={c.id} className="hover:bg-slate-900/40 transition-colors">
-                        <td className="px-4 py-3 font-bold text-white">
+                      <tr key={c.id} className="hover:bg-white transition-colors">
+                        <td className="px-4 py-3 font-bold text-[#111c16]">
                           <p>{c.name}</p>
-                          <span className="text-[10px] text-slate-500">{c.localName}</span>
+                          <span className="text-[10px] text-[#6b7d72]">{c.localName}</span>
                         </td>
-                        <td className="px-4 py-3 text-slate-300 font-mono">Rp {c.priceIDR.toLocaleString("id-ID")}</td>
-                        <td className="px-4 py-3 text-amber-400 font-mono font-bold">¥ {jpyPrice.toLocaleString("ja-JP")}</td>
-                        <td className="px-4 py-3 text-emerald-400 font-mono">Rp {jpyInIdr.toLocaleString("id-ID")}</td>
-                        <td className="px-4 py-3 font-extrabold text-emerald-400 font-mono">
+                        <td className="px-4 py-3 text-[#36473d] font-mono">Rp {c.priceIDR.toLocaleString("id-ID")}</td>
+                        <td className="px-4 py-3 text-amber-700 font-mono font-bold">¥ {jpyPrice.toLocaleString("ja-JP")}</td>
+                        <td className="px-4 py-3 text-emerald-700 font-mono">Rp {jpyInIdr.toLocaleString("id-ID")}</td>
+                        <td className="px-4 py-3 font-extrabold text-emerald-700 font-mono">
                           +{c.exportArbitrageMargin}%
                         </td>
                         <td className="px-4 py-3">
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
                               c.arbitrageRating === "SANGAT MENGUNTUNGKAN"
-                                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                ? "bg-emerald-500/20 text-emerald-800 border border-emerald-500/30"
                                 : "bg-sky-500/20 text-sky-300 border border-sky-500/30"
                             }`}
                           >

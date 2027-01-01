@@ -158,11 +158,11 @@ export default function DocumentsIntelligencePage() {
   const categories = ["ALL", ...Array.from(new Set(libraryDocs.map((d) => d.category)))];
 
   return (
-    <div className="space-y-8 pb-16 text-slate-100 max-w-7xl mx-auto font-sans">
+    <div className="space-y-8 pb-16 text-[#111c16] max-w-7xl mx-auto font-sans">
       {/* ─────────────────────────────────────────────────────────────────── */}
       {/* HERO BANNER                                                        */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 border border-sky-500/30 shadow-2xl bg-gradient-to-r from-sky-950/80 via-slate-900 to-slate-950 backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 border border-sky-500/30 shadow-sm bg-gradient-to-r from-sky-950/80 via-slate-900 to-slate-950">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -170,22 +170,22 @@ export default function DocumentsIntelligencePage() {
               <Sparkles className="w-3.5 h-3.5" />
               Document Intelligence & Multi-Format Knowledge Parser
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-[#111c16] tracking-tight">
               Perpustakaan Riset & Dokumen Intelijen
             </h1>
-            <p className="text-slate-400 text-sm max-w-2xl">
+            <p className="text-[#5a6d62] text-sm max-w-2xl">
               Pusat repositori dokumen riset baku AgriSensa (Pestisida Nabati, SOP GAP, Formulasi) & fitur parsing file eksternal (PDF, Word, Excel, CSV) untuk ekstraksi formula, tabel, dan wawasan strategis.
             </p>
           </div>
 
           {/* Quick Action Tabs */}
-          <div className="flex items-center bg-slate-950/90 p-1.5 rounded-xl border border-slate-800">
+          <div className="flex items-center bg-[#f6f8f6] p-1.5 rounded-xl border border-[#dfe6e1]">
             <button
               onClick={() => setActiveTab("library")}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                 activeTab === "library"
                   ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-white"
+                  : "text-[#5a6d62] hover:text-[#111c16]"
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -196,7 +196,7 @@ export default function DocumentsIntelligencePage() {
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                 activeTab === "upload"
                   ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"
-                  : "text-slate-400 hover:text-white"
+                  : "text-[#5a6d62] hover:text-[#111c16]"
               }`}
             >
               <UploadCloud className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ export default function DocumentsIntelligencePage() {
                   ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"
                   : !parsedResult
                   ? "text-slate-600 cursor-not-allowed"
-                  : "text-slate-400 hover:text-white"
+                  : "text-[#5a6d62] hover:text-[#111c16]"
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -222,12 +222,12 @@ export default function DocumentsIntelligencePage() {
 
       {/* ERROR ALERT */}
       {errorMsg && (
-        <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-500/40 text-rose-800 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-rose-400" />
+            <AlertTriangle className="w-4 h-4 text-rose-700" />
             <span>{errorMsg}</span>
           </div>
-          <button onClick={() => setErrorMsg(null)} className="text-xs hover:text-white font-bold">
+          <button onClick={() => setErrorMsg(null)} className="text-xs hover:text-[#111c16] font-bold">
             Tutup
           </button>
         </div>
@@ -239,20 +239,20 @@ export default function DocumentsIntelligencePage() {
       {activeTab === "library" && (
         <div className="space-y-6">
           {/* Filter and Search Bar */}
-          <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#6b7d72] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari dokumen, nama bahan aktif (mimba, gadung), hama sasaran (wereng, ulat)..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-500"
+                className="w-full bg-[#f6f8f6] border border-[#dfe6e1] rounded-xl pl-10 pr-4 py-2 text-xs text-[#111c16] placeholder:text-[#6b7d72] focus:outline-none focus:border-sky-500"
               />
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400 font-medium">Kategori:</span>
+              <span className="text-xs text-[#5a6d62] font-medium">Kategori:</span>
               <div className="flex flex-wrap gap-1.5">
                 {categories.map((cat) => (
                   <button
@@ -261,7 +261,7 @@ export default function DocumentsIntelligencePage() {
                     className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all ${
                       selectedCategory === cat
                         ? "bg-sky-500 text-slate-950 font-bold"
-                        : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                        : "bg-white text-[#5a6d62] hover:text-[#111c16] border border-[#dfe6e1]"
                     }`}
                   >
                     {cat}
@@ -276,23 +276,23 @@ export default function DocumentsIntelligencePage() {
             {filteredDocs.map((doc) => (
               <div
                 key={doc.filename}
-                className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 hover:border-sky-500/40 shadow-xl transition-all flex flex-col justify-between group space-y-4"
+                className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] hover:border-sky-500/40 shadow-xl transition-all flex flex-col justify-between group space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="h-10 w-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
                       <FileText className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 uppercase">
+                    <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white border border-[#dfe6e1] text-[#36473d] uppercase">
                       {doc.file_type.toUpperCase()} • {doc.size_mb} MB
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-base font-bold text-white group-hover:text-sky-400 transition-colors">
+                    <h3 className="text-base font-bold text-[#111c16] group-hover:text-sky-400 transition-colors">
                       {doc.title}
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-[#5a6d62] mt-1 leading-relaxed">
                       Dokumen referensi resmi AgriSensa mencakup 200+ halaman formula bahan aktif nabati, teknik ekstraksi maserasi/fermentasi, serta dosis semprot hama terpadu.
                     </p>
                   </div>
@@ -310,13 +310,13 @@ export default function DocumentsIntelligencePage() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-[#dfe6e1] flex items-center justify-between gap-3">
                   <a
                     href={doc.download_url}
                     download
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-semibold transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#eff3f0] text-[#36473d] hover:text-[#111c16] border border-[#cfd9d2] text-xs font-semibold transition-all"
                   >
-                    <Download className="w-3.5 h-3.5 text-slate-400" />
+                    <Download className="w-3.5 h-3.5 text-[#5a6d62]" />
                     <span>Unduh PDF</span>
                   </a>
 
@@ -343,35 +343,35 @@ export default function DocumentsIntelligencePage() {
       {/* TAB 2: EXTERNAL DOCUMENT UPLOAD (DRAG & DROP)                       */}
       {/* ─────────────────────────────────────────────────────────────────── */}
       {activeTab === "upload" && (
-        <div className="p-8 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-6 text-center max-w-3xl mx-auto">
+        <div className="p-8 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-6 text-center max-w-3xl mx-auto">
           <div className="h-16 w-16 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mx-auto">
             <UploadCloud className="w-8 h-8" />
           </div>
 
           <div className="space-y-1">
-            <h2 className="text-lg font-bold text-white">Unggah Dokumen Pertanian Eksternal</h2>
-            <p className="text-xs text-slate-400 max-w-lg mx-auto">
+            <h2 className="text-lg font-bold text-[#111c16]">Unggah Dokumen Pertanian Eksternal</h2>
+            <p className="text-xs text-[#5a6d62] max-w-lg mx-auto">
               Unggah file laporan hasil panen, dokumen SOP budidaya, atau data keuangan usaha tani Anda. AI Engine akan membaca dan mengekstrak parameter kunci secara otomatis.
             </p>
           </div>
 
           {/* Upload Dropzone */}
-          <label className="border-2 border-dashed border-slate-700 hover:border-sky-500/60 rounded-2xl p-10 block cursor-pointer bg-slate-950/60 hover:bg-slate-900/40 transition-all space-y-3">
+          <label className="border-2 border-dashed border-[#cfd9d2] hover:border-sky-500/60 rounded-2xl p-10 block cursor-pointer bg-[#f6f8f6] hover:bg-white transition-all space-y-3">
             <input
               type="file"
               accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.txt"
               onChange={handleFileUpload}
               className="hidden"
             />
-            <div className="flex justify-center gap-3 text-slate-400">
-              <FileText className="w-6 h-6 text-rose-400" />
-              <FileSpreadsheet className="w-6 h-6 text-emerald-400" />
+            <div className="flex justify-center gap-3 text-[#5a6d62]">
+              <FileText className="w-6 h-6 text-rose-700" />
+              <FileSpreadsheet className="w-6 h-6 text-emerald-700" />
               <FileCode className="w-6 h-6 text-sky-400" />
             </div>
-            <p className="text-xs font-bold text-white">
+            <p className="text-xs font-bold text-[#111c16]">
               {uploading ? "Sedang memproses & mengekstrak data dokumen..." : "Klik untuk memilih file atau seret file ke sini"}
             </p>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#6b7d72]">
               Format yang didukung: PDF, DOCX, XLSX, CSV, TXT (Maks. 50 MB)
             </p>
           </label>
@@ -391,22 +391,22 @@ export default function DocumentsIntelligencePage() {
       {activeTab === "insights" && parsedResult && (
         <div className="space-y-6">
           {/* Metadata Bar */}
-          <div className="p-4 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div className="p-4 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl flex flex-wrap items-center justify-between gap-4 text-xs">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400 font-bold">
                 {parsedResult.file_type.toUpperCase()}
               </div>
               <div>
-                <p className="font-bold text-white">{parsedResult.filename}</p>
-                <p className="text-[11px] text-slate-400">
-                  Total Halaman/Sheet: <strong className="text-slate-200">{parsedResult.total_pages_or_sheets}</strong> • Waktu Ekstraksi: <strong className="text-slate-200">{parsedResult.processing_time_sec}s</strong>
+                <p className="font-bold text-[#111c16]">{parsedResult.filename}</p>
+                <p className="text-[11px] text-[#5a6d62]">
+                  Total Halaman/Sheet: <strong className="text-[#1e2d24]">{parsedResult.total_pages_or_sheets}</strong> • Waktu Ekstraksi: <strong className="text-[#1e2d24]">{parsedResult.processing_time_sec}s</strong>
                 </p>
               </div>
             </div>
 
             <button
               onClick={() => setActiveTab("library")}
-              className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700 transition-colors"
+              className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-[#eff3f0] text-[#36473d] text-xs font-bold border border-[#cfd9d2] transition-colors"
             >
               Kembali ke Katalog
             </button>
@@ -416,9 +416,9 @@ export default function DocumentsIntelligencePage() {
           <div className="p-6 rounded-2xl bg-[#090e18] border border-sky-500/40 shadow-xl space-y-4">
             <div className="flex items-center gap-2 text-sky-400">
               <Sparkles className="w-5 h-5" />
-              <h3 className="font-bold text-white text-base">Ringkasan Eksekutif & Sintesis Wawasan Dokumen</h3>
+              <h3 className="font-bold text-[#111c16] text-base">Ringkasan Eksekutif & Sintesis Wawasan Dokumen</h3>
             </div>
-            <div className="prose prose-invert prose-xs max-w-none text-slate-300 leading-relaxed bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+            <div className="prose prose-slate prose-xs max-w-none text-[#36473d] leading-relaxed bg-[#f6f8f6] p-4 rounded-xl border border-[#dfe6e1]">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {parsedResult.ai_summary}
               </ReactMarkdown>
@@ -427,18 +427,18 @@ export default function DocumentsIntelligencePage() {
 
           {/* Key Findings List */}
           {parsedResult.key_findings && parsedResult.key_findings.length > 0 && (
-            <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-3">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-3">
+              <h4 className="text-xs font-bold text-[#111c16] uppercase tracking-wider flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                 Temuan Kunci Dokumen
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {parsedResult.key_findings.map((finding, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 flex items-start gap-2.5"
+                    className="p-3 rounded-xl bg-white border border-[#dfe6e1] text-xs text-[#36473d] flex items-start gap-2.5"
                   >
-                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0 text-[10px]">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-[10px]">
                       {idx + 1}
                     </span>
                     <span className="mt-0.5">{finding}</span>
@@ -452,9 +452,9 @@ export default function DocumentsIntelligencePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Botanicals */}
             <div className="p-5 rounded-2xl bg-[#090e18] border border-emerald-500/30 shadow-xl space-y-3">
-              <div className="flex items-center gap-2 text-emerald-400">
+              <div className="flex items-center gap-2 text-emerald-700">
                 <Leaf className="w-4 h-4" />
-                <h4 className="text-xs font-bold text-white uppercase">Bahan Alami Teridentifikasi</h4>
+                <h4 className="text-xs font-bold text-[#111c16] uppercase">Bahan Alami Teridentifikasi</h4>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {parsedResult.extracted_metrics.bahan_nabati_ditemukan &&
@@ -462,22 +462,22 @@ export default function DocumentsIntelligencePage() {
                   parsedResult.extracted_metrics.bahan_nabati_ditemukan.map((b) => (
                     <span
                       key={b}
-                      className="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 capitalize"
+                      className="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-800 border border-emerald-500/30 capitalize"
                     >
                       {b}
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs text-slate-500">Tidak ada bahan nabati khusus</span>
+                  <span className="text-xs text-[#6b7d72]">Tidak ada bahan nabati khusus</span>
                 )}
               </div>
             </div>
 
             {/* Target Pests */}
             <div className="p-5 rounded-2xl bg-[#090e18] border border-rose-500/30 shadow-xl space-y-3">
-              <div className="flex items-center gap-2 text-rose-400">
+              <div className="flex items-center gap-2 text-rose-700">
                 <Bug className="w-4 h-4" />
-                <h4 className="text-xs font-bold text-white uppercase">Hama & Penyakit Sasaran</h4>
+                <h4 className="text-xs font-bold text-[#111c16] uppercase">Hama & Penyakit Sasaran</h4>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {parsedResult.extracted_metrics.hama_sasaran_ditemukan &&
@@ -485,22 +485,22 @@ export default function DocumentsIntelligencePage() {
                   parsedResult.extracted_metrics.hama_sasaran_ditemukan.map((p) => (
                     <span
                       key={p}
-                      className="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 capitalize"
+                      className="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-800 border border-rose-500/30 capitalize"
                     >
                       {p}
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs text-slate-500">Hama umum pertanian</span>
+                  <span className="text-xs text-[#6b7d72]">Hama umum pertanian</span>
                 )}
               </div>
             </div>
 
             {/* Crops & Methods */}
             <div className="p-5 rounded-2xl bg-[#090e18] border border-purple-500/30 shadow-xl space-y-3">
-              <div className="flex items-center gap-2 text-purple-400">
+              <div className="flex items-center gap-2 text-purple-700">
                 <Sprout className="w-4 h-4" />
-                <h4 className="text-xs font-bold text-white uppercase">Komoditas & Metode Ekstraksi</h4>
+                <h4 className="text-xs font-bold text-[#111c16] uppercase">Komoditas & Metode Ekstraksi</h4>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {parsedResult.extracted_metrics.komoditas_disebut &&
@@ -508,13 +508,13 @@ export default function DocumentsIntelligencePage() {
                   parsedResult.extracted_metrics.komoditas_disebut.map((c) => (
                     <span
                       key={c}
-                      className="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/30 capitalize"
+                      className="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-800 border border-purple-500/30 capitalize"
                     >
                       {c}
                     </span>
                   ))
                 ) : (
-                  <span className="text-xs text-slate-500">Multikomoditas</span>
+                  <span className="text-xs text-[#6b7d72]">Multikomoditas</span>
                 )}
               </div>
             </div>
@@ -522,8 +522,8 @@ export default function DocumentsIntelligencePage() {
 
           {/* Extracted Data Tables (if any) */}
           {parsedResult.extracted_tables && parsedResult.extracted_tables.length > 0 && (
-            <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-4">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-4">
+              <h4 className="text-xs font-bold text-[#111c16] uppercase tracking-wider flex items-center gap-2">
                 <Layers className="w-4 h-4 text-sky-400" />
                 Tabel Terstruktur yang Berhasil Diekstrak
               </h4>
@@ -531,9 +531,9 @@ export default function DocumentsIntelligencePage() {
                 <table className="w-full text-xs text-left">
                   <tbody className="divide-y divide-slate-800">
                     {parsedResult.extracted_tables[0].map((row, rIdx) => (
-                      <tr key={rIdx} className={rIdx === 0 ? "bg-slate-900 font-bold text-white" : "hover:bg-slate-900/40"}>
+                      <tr key={rIdx} className={rIdx === 0 ? "bg-[#eff3f0] font-semibold text-[#111c16]" : "hover:bg-[#f6f8f6]"}>
                         {row.map((cell, cIdx) => (
-                          <td key={cIdx} className="px-3.5 py-2.5 text-slate-300 font-mono text-[11px]">
+                          <td key={cIdx} className="px-3.5 py-2.5 text-[#36473d] font-mono text-[11px]">
                             {cell}
                           </td>
                         ))}
@@ -546,12 +546,12 @@ export default function DocumentsIntelligencePage() {
           )}
 
           {/* Raw Text Preview */}
-          <div className="p-6 rounded-2xl bg-[#090e18] border border-slate-800 shadow-xl space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-              <FileCode className="w-4 h-4 text-slate-400" />
+          <div className="p-6 rounded-2xl bg-[#090e18] border border-[#dfe6e1] shadow-xl space-y-3">
+            <h4 className="text-xs font-bold text-[#111c16] uppercase tracking-wider flex items-center gap-2">
+              <FileCode className="w-4 h-4 text-[#5a6d62]" />
               Teks Mentah Hasil Ekstraksi (Cuplikan 30.000 Karakter)
             </h4>
-            <pre className="p-4 rounded-xl bg-slate-950 text-slate-400 text-[11px] font-mono overflow-y-auto max-h-72 whitespace-pre-wrap leading-relaxed border border-slate-800">
+            <pre className="p-4 rounded-xl bg-[#f6f8f6] text-[#5a6d62] text-[11px] font-mono overflow-y-auto max-h-72 whitespace-pre-wrap leading-relaxed border border-[#dfe6e1]">
               {parsedResult.extracted_text}
             </pre>
           </div>
